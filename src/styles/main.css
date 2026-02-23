@@ -212,6 +212,34 @@ body {
   line-height: 1;
 }
 
+.average-box {
+  display: flex;
+  align-items: baseline;
+  gap: 1rem;
+  padding: 2rem 3rem;
+  background: var(--code-bg);
+  border: 2px solid var(--secondary);
+  border-radius: 12px;
+  margin-top: 1rem;
+}
+
+.average-text {
+  font-size: 1.5rem;
+  color: var(--text);
+}
+
+.average-number {
+  font-family: var(--font-display);
+  font-size: 5rem;
+  font-weight: 700;
+  color: var(--secondary);
+}
+
+.average-unit {
+  font-size: 1.5rem;
+  color: var(--text);
+}
+
 .objective {
   text-align: center;
 }
@@ -219,6 +247,122 @@ body {
 .objective h2 {
   color: var(--primary);
   margin-bottom: 1rem;
+}
+
+/* Huge Counter Slide */
+.huge-counter {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  margin-top: 3rem;
+}
+
+.counter-big {
+  font-family: var(--font-display);
+  font-size: 20rem;
+  font-weight: 700;
+  color: var(--accent);
+  line-height: 1;
+  text-shadow: 0 0 60px rgba(247, 127, 100, 0.5);
+}
+
+.counter-label-large {
+  font-size: 3rem;
+  color: var(--text);
+  margin-top: 1rem;
+}
+
+.counter-source {
+  font-size: 1rem;
+  color: var(--text);
+  opacity: 0.5;
+  margin-top: 2rem;
+  font-style: italic;
+}
+
+/* Black Box Animation */
+.black-box-container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  margin-top: 3rem;
+}
+
+.black-box {
+  width: 200px;
+  height: 200px;
+  background: linear-gradient(135deg, #0a0a0a 0%, #2a2a2a 100%);
+  border: 3px solid var(--text);
+  border-radius: 16px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 3rem;
+  box-shadow: 0 10px 40px rgba(0, 0, 0, 0.5);
+  animation: floatBox 3s ease-in-out infinite;
+}
+
+.black-box .box-icon {
+  font-family: var(--font-display);
+  font-size: 5rem;
+  color: var(--text);
+}
+
+.objective-text {
+  font-size: 2.5rem;
+  color: var(--primary);
+  font-weight: 600;
+  text-align: center;
+}
+
+.objective-text-sub {
+  font-size: 2rem;
+  color: var(--text);
+  text-align: center;
+  opacity: 0.8;
+}
+
+@keyframes floatBox {
+  0%, 100% {
+    transform: translateY(0) rotate(0deg);
+  }
+  50% {
+    transform: translateY(-15px) rotate(2deg);
+  }
+}
+
+.step.present .black-box {
+  animation: openBox 1s ease-out forwards;
+}
+
+@keyframes openBox {
+  0% {
+    transform: scale(1) rotate(0deg);
+    background: linear-gradient(135deg, #0a0a0a 0%, #2a2a2a 100%);
+  }
+  50% {
+    transform: scale(1.1) rotate(-5deg);
+    background: linear-gradient(135deg, #1a1a3a 0%, #2a2a4a 100%);
+    border-color: var(--primary);
+  }
+  100% {
+    transform: scale(1) rotate(0deg);
+    background: linear-gradient(135deg, var(--primary) 0%, var(--secondary) 100%);
+    border-color: var(--secondary);
+    box-shadow: 0 0 60px rgba(87, 165, 255, 0.6);
+  }
+}
+
+.step.present .black-box .box-icon {
+  animation: fadeOutIcon 0.5s ease-out 0.3s forwards;
+}
+
+@keyframes fadeOutIcon {
+  to {
+    opacity: 0;
+    transform: scale(0.5);
+  }
 }
 
 /* Problem Slide */
