@@ -17,7 +17,7 @@
   </div>
 
   <div id="impress"
-       data-transition-duration="800"
+       data-transition-duration="600"
        data-width="1920"
        data-height="1080"
        data-max-scale="3"
@@ -25,7 +25,7 @@
        data-perspective="1000">
 
     <!-- SLIDE 1: Portada -->
-    <div id="slide-01-cover" class="step slide-cover" data-x="0" data-y="0" data-scale="1">
+    <div id="slide-01-cover" class="step slide-cover" data-x="0" data-y="0" data-z="0" data-scale="5">
       <h1 class="title">Desmitificando el Virtual DOM</h1>
       <h2 class="subtitle">Cómo funciona por dentro</h2>
       <div class="author">
@@ -40,7 +40,7 @@
     </div>
 
     <!-- SLIDE 2: Sobre mí -->
-    <div id="slide-02-about" class="step" data-x="1800" data-y="0" data-scale="1">
+    <div id="slide-02-about" class="step" data-x="2500" data-y="-400" data-z="0" data-rotate-x="-15" data-scale="1">
       <h1>Hola, soy Ron Bachmann</h1>
       <div class="about-content">
         <div class="about-info">
@@ -66,7 +66,7 @@
     </div>
 
     <!-- SLIDE 3: Hook + Chiste -->
-    <div id="slide-03-hook" class="step" data-x="3600" data-y="0" data-scale="1">
+    <div id="slide-03-hook" class="step" data-x="4500" data-y="300" data-z="0" data-rotate-x="10" data-scale="1.2">
       <h1>Antes de empezar...</h1>
       <div class="hook-content">
         <div class="counter-box">
@@ -90,7 +90,7 @@
     </div>
 
     <!-- SLIDE 4: El Problema -->
-    <div id="slide-04-problem" class="step" data-x="5400" data-y="0" data-scale="1">
+    <div id="slide-04-problem" class="step" data-x="6500" data-y="0" data-z="-500" data-rotate-x="20" data-scale="1">
       <h1>El DOM es lento</h1>
       <div class="problem-content">
         <p class="highlight-text">Cada manipulación = Reflow + Repaint</p>
@@ -136,7 +136,7 @@ for(let i = 0; i &lt; 1000; i++) {
     </div>
 
     <!-- SLIDE 5: La Solución -->
-    <div id="slide-05-solution" class="step" data-x="7200" data-y="0" data-scale="1">
+    <div id="slide-05-solution" class="step" data-x="8500" data-y="-300" data-z="-800" data-rotate-x="-25" data-scale="1.3">
       <h1>Virtual DOM</h1>
       <div class="solution-content">
         <p class="definition">Una copia del DOM... pero en memoria (JavaScript puro)</p>
@@ -170,7 +170,7 @@ for(let i = 0; i &lt; 1000; i++) {
     </div>
 
     <!-- SLIDE 6: Tu Implementación - h() -->
-    <div id="slide-06-h-function" class="step" data-x="9000" data-y="0" data-scale="1">
+    <div id="slide-06-h-function" class="step" data-x="10500" data-y="400" data-z="0" data-rotate-x="15" data-scale="1">
       <h1>Paso 1: Creando nodos virtuales</h1>
       <h2>La función h()</h2>
       <div class="code-content">
@@ -205,7 +205,7 @@ export function h(
     </div>
 
     <!-- SLIDE 7: Tu Implementación - mount() -->
-    <div id="slide-07-mount" class="step" data-x="10800" data-y="0" data-scale="1">
+    <div id="slide-07-mount" class="step" data-x="12500" data-y="-200" data-z="0" data-rotate-x="-10" data-scale="1">
       <h1>Paso 2: Del virtual al real</h1>
       <h2>La función mount()</h2>
       <div class="code-content">
@@ -238,7 +238,7 @@ export function h(
     </div>
 
     <!-- SLIDE 8: Tu Implementación - patch() -->
-    <div id="slide-08-patch" class="step" data-x="12600" data-y="0" data-scale="1">
+    <div id="slide-08-patch" class="step" data-x="14500" data-y="0" data-z="-300" data-rotate-x="0" data-scale="1.5">
       <h1>Paso 3: El algoritmo de reconciliación</h1>
       <p class="subtitle">El corazón del VDOM: comparar y actualizar SOLO lo necesario</p>
       <div class="code-content">
@@ -285,7 +285,7 @@ export function h(
     </div>
 
     <!-- SLIDE 9: Demo en Vivo -->
-    <div id="slide-09-demo" class="step" data-x="14400" data-y="0" data-scale="1">
+    <div id="slide-09-demo" class="step" data-x="16500" data-y="300" data-z="0" data-rotate-x="-20" data-scale="1">
       <h1>Demo en vivo</h1>
       <div class="demo-container">
         <div class="demo-code">
@@ -335,7 +335,7 @@ setTimeout(() => {
     </div>
 
     <!-- SLIDE 10: Benchmarks -->
-    <div id="slide-10-benchmarks" class="step" data-x="16200" data-y="0" data-scale="1">
+    <div id="slide-10-benchmarks" class="step" data-x="18500" data-y="-400" data-z="0" data-rotate-x="15" data-scale="1">
       <h1>Rendimiento: VDOM vs DOM directo</h1>
       <div class="benchmark-content">
         <table class="benchmark-table">
@@ -391,7 +391,7 @@ setTimeout(() => {
     </div>
 
     <!-- SLIDE 11: Tu VDOM vs React -->
-    <div id="slide-11-comparison" class="step" data-x="18000" data-y="0" data-scale="1">
+    <div id="slide-11-comparison" class="step" data-x="20500" data-y="200" data-z="0" data-rotate-x="-5" data-scale="1">
       <h1>Lo que React tiene de más</h1>
       <div class="comparison-content">
         <table class="comparison-table">
@@ -452,7 +452,7 @@ setTimeout(() => {
     </div>
 
     <!-- SLIDE 12: ¿Por qué NO VDOM? -->
-    <div id="slide-12-evolution" class="step" data-x="19800" data-y="0" data-scale="1">
+    <div id="slide-12-evolution" class="step" data-x="22500" data-y="0" data-z="-600" data-rotate-x="25" data-scale="1.2">
       <h1>La evolución del frontend</h1>
       <div class="timeline">
         <div class="timeline-item">
@@ -506,7 +506,7 @@ setTimeout(() => {
     </div>
 
     <!-- SLIDE 13: Recursos y Cierre -->
-    <div id="slide-13-closing" class="step" data-x="21600" data-y="0" data-scale="1">
+    <div id="slide-13-closing" class="step" data-x="24500" data-y="-300" data-z="0" data-rotate-x="0" data-scale="2">
       <h1>Recursos</h1>
       <div class="resources">
         <ul>
@@ -538,7 +538,7 @@ setTimeout(() => {
     </div>
 
     <!-- Overview -->
-    <div id="overview" class="step" data-x="10800" data-y="0" data-scale="3">
+    <div id="overview" class="step" data-x="12000" data-y="0" data-z="4000" data-rotate-x="0" data-scale="8">
       <p>Overview - Presiona ESC para ver</p>
     </div>
 
