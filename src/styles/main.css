@@ -1,0 +1,769 @@
+:root {
+  --text: #c9d1d9;
+  --background: #1d202a;
+  --primary: #57a5ff;
+  --secondary: #a373f7;
+  --accent: #f77f64;
+  --success: #3fb950;
+  --warning: #d29922;
+  --code-bg: #0d1117;
+  --slide-bg: transparent;
+  
+  --font-display: 'JetBrains Mono', monospace;
+  --font-body: 'Work Sans', sans-serif;
+  
+  --transition-duration: 800ms;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: var(--font-body);
+  background: var(--background);
+  color: var(--text);
+  overflow: hidden;
+}
+
+.fallback-message {
+  display: none;
+  position: fixed;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  padding: 2rem;
+  background: var(--accent);
+  color: var(--background);
+  border-radius: 8px;
+  text-align: center;
+}
+
+.impress-not-supported .fallback-message {
+  display: block;
+}
+
+#impress {
+  width: 100vw;
+  height: 100vh;
+}
+
+.step {
+  width: 1600px;
+  height: 900px;
+  padding: 60px 80px;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-start;
+  opacity: 0;
+  transition: opacity var(--transition-duration) ease;
+}
+
+.step.active,
+.step.present {
+  opacity: 1;
+}
+
+.step h1 {
+  font-family: var(--font-display);
+  font-size: 3.5rem;
+  font-weight: 700;
+  color: var(--primary);
+  margin-bottom: 1rem;
+  line-height: 1.2;
+}
+
+.step h2 {
+  font-family: var(--font-display);
+  font-size: 2rem;
+  font-weight: 600;
+  color: var(--secondary);
+  margin-bottom: 1.5rem;
+}
+
+.step h3 {
+  font-family: var(--font-display);
+  font-size: 1.5rem;
+  font-weight: 600;
+  color: var(--accent);
+  margin-bottom: 0.75rem;
+}
+
+.step p {
+  font-size: 1.5rem;
+  line-height: 1.6;
+  margin-bottom: 1rem;
+}
+
+.step ul {
+  list-style: none;
+  padding-left: 0;
+}
+
+.step li {
+  font-size: 1.4rem;
+  line-height: 1.8;
+  padding-left: 1.5rem;
+  position: relative;
+}
+
+.step li::before {
+  content: '›';
+  position: absolute;
+  left: 0;
+  color: var(--primary);
+  font-weight: bold;
+}
+
+/* Slide Cover */
+.slide-cover {
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  background: radial-gradient(ellipse at center, #1e3c72 0%, var(--background) 70%);
+}
+
+.slide-cover .title {
+  font-size: 5rem;
+  margin-bottom: 0.5rem;
+  animation: fadeInUp 1s ease-out;
+}
+
+.slide-cover .subtitle {
+  font-size: 2.5rem;
+  color: var(--text);
+  margin-bottom: 3rem;
+  animation: fadeInUp 1s ease-out 0.3s both;
+}
+
+.slide-cover .author {
+  animation: fadeInUp 1s ease-out 0.6s both;
+}
+
+.slide-cover .author p {
+  font-size: 1.8rem;
+  margin-bottom: 0.25rem;
+}
+
+.slide-cover .event {
+  color: var(--primary);
+}
+
+/* About Slide */
+.about-content {
+  display: flex;
+  gap: 4rem;
+  margin-top: 2rem;
+}
+
+.about-info {
+  flex: 1;
+}
+
+.about-logos {
+  display: flex;
+  flex-direction: column;
+  gap: 2rem;
+  align-items: center;
+}
+
+.company-logo {
+  max-width: 200px;
+  border-radius: 8px;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.3);
+}
+
+/* Hook Slide */
+.hook-content {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 3rem;
+  margin-top: 2rem;
+}
+
+.counter-box {
+  text-align: center;
+  padding: 3rem 5rem;
+  background: var(--code-bg);
+  border: 2px solid var(--accent);
+  border-radius: 12px;
+}
+
+.counter-label {
+  font-size: 1.2rem;
+  color: var(--text);
+  opacity: 0.7;
+}
+
+.counter-number {
+  font-family: var(--font-display);
+  font-size: 8rem;
+  font-weight: 700;
+  color: var(--accent);
+  line-height: 1;
+}
+
+.objective {
+  text-align: center;
+}
+
+.objective h2 {
+  color: var(--primary);
+  margin-bottom: 1rem;
+}
+
+/* Problem Slide */
+.problem-content {
+  display: flex;
+  flex-direction: column;
+  gap: 2rem;
+}
+
+.highlight-text {
+  font-size: 2rem;
+  color: var(--accent);
+  font-weight: 600;
+  text-align: center;
+}
+
+.problem-content pre {
+  background: var(--code-bg);
+  border-radius: 8px;
+  padding: 1.5rem;
+  font-size: 1.1rem;
+  overflow-x: auto;
+}
+
+.concepts {
+  display: flex;
+  gap: 3rem;
+}
+
+.concept {
+  flex: 1;
+  padding: 1.5rem;
+  background: rgba(87, 165, 255, 0.1);
+  border-left: 4px solid var(--primary);
+  border-radius: 0 8px 8px 0;
+}
+
+.concept h3 {
+  color: var(--primary);
+}
+
+.concept .example {
+  font-size: 1rem;
+  color: var(--text);
+  opacity: 0.7;
+  font-style: italic;
+}
+
+.analogy {
+  margin-top: 1rem;
+}
+
+.analogy-boxes {
+  display: flex;
+  gap: 2rem;
+}
+
+.analogy-item {
+  flex: 1;
+  padding: 1.5rem;
+  background: rgba(163, 115, 247, 0.1);
+  border-radius: 8px;
+}
+
+.analogy-item h4 {
+  color: var(--secondary);
+  margin-bottom: 0.5rem;
+}
+
+/* Solution Slide */
+.solution-content {
+  display: flex;
+  flex-direction: column;
+  gap: 2rem;
+}
+
+.definition {
+  font-size: 2rem;
+  text-align: center;
+  color: var(--success);
+  font-weight: 600;
+}
+
+.comparison {
+  display: flex;
+  align-items: center;
+  gap: 2rem;
+}
+
+.comparison > div {
+  flex: 1;
+}
+
+.comparison h3 {
+  text-align: center;
+  margin-bottom: 1rem;
+}
+
+.comparison pre {
+  background: var(--code-bg);
+  border-radius: 8px;
+  padding: 1.5rem;
+  font-size: 1rem;
+}
+
+.arrow {
+  font-size: 3rem;
+  color: var(--primary);
+  animation: pulse 2s infinite;
+}
+
+/* Code Content */
+.code-content {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+}
+
+.code-content pre {
+  background: var(--code-bg);
+  border-radius: 8px;
+  padding: 1.5rem;
+  font-size: 1rem;
+  overflow-x: auto;
+}
+
+.code-content pre code {
+  font-family: var(--font-display);
+  line-height: 1.6;
+}
+
+.usage {
+  padding: 1.5rem;
+  background: rgba(63, 185, 80, 0.1);
+  border-radius: 8px;
+}
+
+.usage h3 {
+  color: var(--success);
+  margin-bottom: 1rem;
+}
+
+/* Demo Slide */
+.demo-container {
+  display: flex;
+  gap: 2rem;
+  height: 600px;
+  margin-top: 1rem;
+}
+
+.demo-code {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+}
+
+.demo-code pre {
+  flex: 1;
+  background: var(--code-bg);
+  border-radius: 8px;
+  padding: 1rem;
+  overflow: auto;
+}
+
+.demo-controls {
+  display: flex;
+  gap: 1rem;
+  align-items: center;
+  padding: 1rem;
+  background: rgba(255, 255, 255, 0.05);
+  border-radius: 8px;
+  margin-top: 1rem;
+}
+
+.btn {
+  padding: 0.75rem 1.5rem;
+  border: none;
+  border-radius: 6px;
+  font-family: var(--font-display);
+  font-size: 1rem;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.btn-primary {
+  background: var(--primary);
+  color: var(--background);
+}
+
+.btn-primary:hover {
+  background: #79b8ff;
+}
+
+.slider-container,
+.toggle-container {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-size: 0.9rem;
+}
+
+.toggle-container label {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  cursor: pointer;
+}
+
+.demo-result {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+}
+
+#demo-app {
+  flex: 1;
+  background: var(--code-bg);
+  border-radius: 8px;
+  padding: 1.5rem;
+}
+
+#demo-inspector {
+  height: 150px;
+  background: rgba(0, 0, 0, 0.3);
+  border-radius: 8px;
+  margin-top: 1rem;
+  padding: 1rem;
+  font-family: var(--font-display);
+  font-size: 0.85rem;
+  overflow: auto;
+}
+
+.demo-result .container {
+  padding: 1rem;
+  border: 2px solid var(--primary);
+  border-radius: 8px;
+}
+
+.demo-result .container h1,
+.demo-result .container p {
+  color: var(--text);
+  margin: 0.5rem 0;
+}
+
+.demo-result .container span {
+  padding: 0.25rem 0.5rem;
+  margin: 0.25rem;
+  background: rgba(87, 165, 255, 0.2);
+  border-radius: 4px;
+  display: inline-block;
+}
+
+.demo-result .changed {
+  border-color: var(--success);
+  background: rgba(63, 185, 80, 0.1);
+}
+
+.demo-result .removed {
+  border-color: var(--accent);
+  background: rgba(247, 127, 100, 0.1);
+}
+
+/* Benchmark Table */
+.benchmark-content {
+  display: flex;
+  flex-direction: column;
+  gap: 2rem;
+}
+
+.benchmark-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 1.2rem;
+}
+
+.benchmark-table th,
+.benchmark-table td {
+  padding: 1rem 1.5rem;
+  text-align: center;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.benchmark-table th {
+  background: rgba(87, 165, 255, 0.2);
+  color: var(--primary);
+  font-family: var(--font-display);
+}
+
+.benchmark-table td {
+  font-family: var(--font-display);
+}
+
+.benchmark-table .highlight {
+  color: var(--success);
+  font-weight: 700;
+}
+
+.disclaimer {
+  font-size: 0.9rem;
+  color: var(--text);
+  opacity: 0.5;
+  text-align: center;
+  font-style: italic;
+}
+
+.when-matters {
+  display: flex;
+  gap: 3rem;
+}
+
+.when-matters > div {
+  flex: 1;
+}
+
+/* Comparison Table */
+.comparison-content {
+  display: flex;
+  flex-direction: column;
+  gap: 2rem;
+}
+
+.comparison-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 1.2rem;
+}
+
+.comparison-table th,
+.comparison-table td {
+  padding: 1rem 1.5rem;
+  text-align: center;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.comparison-table th {
+  background: rgba(163, 115, 247, 0.2);
+  color: var(--secondary);
+  font-family: var(--font-display);
+}
+
+.comparison-table .yes {
+  color: var(--success);
+  font-size: 1.5rem;
+}
+
+.comparison-table .no {
+  color: var(--accent);
+  font-size: 1.5rem;
+}
+
+.message {
+  text-align: center;
+  font-size: 1.5rem;
+  color: var(--primary);
+  font-weight: 600;
+}
+
+.vue-info {
+  padding: 1.5rem;
+  background: rgba(63, 185, 80, 0.1);
+  border-radius: 8px;
+}
+
+/* Timeline */
+.timeline {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  margin: 2rem 0;
+  padding: 2rem 0;
+  border-top: 2px solid var(--primary);
+  border-bottom: 2px solid var(--primary);
+}
+
+.timeline-item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 0.5rem;
+}
+
+.timeline-item .year {
+  font-family: var(--font-display);
+  font-size: 1.5rem;
+  color: var(--primary);
+  font-weight: 700;
+}
+
+.timeline-item .tech {
+  font-family: var(--font-display);
+  font-size: 1.2rem;
+  color: var(--secondary);
+}
+
+.timeline-item .desc {
+  font-size: 0.9rem;
+  color: var(--text);
+  opacity: 0.7;
+}
+
+.overkill,
+.alternatives {
+  margin-top: 1.5rem;
+  padding: 1.5rem;
+  border-radius: 8px;
+}
+
+.overkill {
+  background: rgba(247, 127, 100, 0.1);
+}
+
+.alternatives {
+  background: rgba(63, 185, 80, 0.1);
+}
+
+/* Closing Slide */
+.resources {
+  padding: 1.5rem;
+  background: rgba(87, 165, 255, 0.1);
+  border-radius: 8px;
+  margin-bottom: 2rem;
+}
+
+.tldr {
+  padding: 1.5rem;
+  background: rgba(163, 115, 247, 0.1);
+  border-radius: 8px;
+  margin-bottom: 2rem;
+}
+
+.closing {
+  text-align: center;
+  padding: 2rem;
+}
+
+.closing h1 {
+  font-size: 4rem;
+  margin-bottom: 1rem;
+}
+
+.joke {
+  font-family: var(--font-display);
+  font-size: 1.5rem;
+  color: var(--accent);
+}
+
+.joke-sub {
+  font-size: 1.2rem;
+  color: var(--text);
+  opacity: 0.7;
+}
+
+/* Code highlighting */
+pre code.hljs {
+  background: transparent;
+  padding: 0;
+}
+
+/* Animations */
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes pulse {
+  0%, 100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 0.5;
+    transform: scale(1.1);
+  }
+}
+
+/* Present state animations */
+.step.present .slide-cover .title {
+  animation: fadeInUp 1s ease-out;
+}
+
+.step.present .counter-number {
+  animation: pulse 2s infinite;
+}
+
+/* Bar chart animation for benchmarks */
+.step.present .benchmark-table tbody tr:nth-child(1) td:nth-child(2)::after {
+  content: '';
+  display: block;
+  width: 85%;
+  height: 4px;
+  background: var(--accent);
+  margin-top: 0.5rem;
+}
+
+.step.present .benchmark-table tbody tr:nth-child(2) td:nth-child(2)::after {
+  content: '';
+  display: block;
+  width: 100%;
+  height: 4px;
+  background: var(--accent);
+  margin-top: 0.5rem;
+}
+
+.step.present .benchmark-table tbody tr:nth-child(3) td:nth-child(2)::after {
+  content: '';
+  display: block;
+  width: 50%;
+  height: 4px;
+  background: var(--accent);
+  margin-top: 0.5rem;
+}
+
+/* Notes - hidden in presentation */
+.notes {
+  display: none;
+}
+
+/* Overview step */
+#overview {
+  opacity: 0.3;
+}
+
+#overview:hover {
+  opacity: 0.8;
+}
+
+/* Responsive */
+@media (max-width: 1920px) {
+  .step {
+    width: 1400px;
+    height: 800px;
+    padding: 40px 60px;
+  }
+  
+  .step h1 {
+    font-size: 2.5rem;
+  }
+  
+  .step h2 {
+    font-size: 1.5rem;
+  }
+  
+  .step p,
+  .step li {
+    font-size: 1.1rem;
+  }
+}

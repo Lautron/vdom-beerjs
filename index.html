@@ -1,0 +1,549 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Desmitificando el Virtual DOM - BeerJS Córdoba</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600;700&family=Work+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/highlight.min.js"></script>
+  <link rel="stylesheet" href="/src/styles/main.css">
+</head>
+<body class="impress-not-supported">
+  <div class="fallback-message">
+    <p>Tu navegador <b>no soporta las features requeridas</b> por impress.js.</p>
+    <p>Para la mejor experiencia usá <b>Chrome</b>, <b>Safari</b> o <b>Firefox</b>.</p>
+  </div>
+
+  <div id="impress"
+       data-transition-duration="800"
+       data-width="1920"
+       data-height="1080"
+       data-max-scale="3"
+       data-min-scale="0"
+       data-perspective="1000">
+
+    <!-- SLIDE 1: Portada -->
+    <div id="slide-01-cover" class="step slide-cover" data-x="0" data-y="0" data-scale="1">
+      <h1 class="title">Desmitificando el Virtual DOM</h1>
+      <h2 class="subtitle">Cómo funciona por dentro</h2>
+      <div class="author">
+        <p>Ron Bachmann</p>
+        <p class="event">BeerJS Córdoba</p>
+      </div>
+      <div class="notes">
+        - [Fondo minimalista oscuro con código o abstracto]
+        - [Animación: fade in suave del título]
+        - Sonrisa, mirar a la audiencia
+      </div>
+    </div>
+
+    <!-- SLIDE 2: Sobre mí -->
+    <div id="slide-02-about" class="step" data-x="1800" data-y="0" data-scale="1">
+      <h1>Hola, soy Ron Bachmann</h1>
+      <div class="about-content">
+        <div class="about-info">
+          <ul>
+            <li>Estudio en FAMAF (UNC)</li>
+            <li>Blog: blog.ronbachmann.dev</li>
+          </ul>
+          <h3>Experiencia</h3>
+          <ul>
+            <li>Expty GmbH (Dec 2025 - Presente)</li>
+            <li>Morphais (Feb 2024 - Oct 2025)</li>
+          </ul>
+        </div>
+        <div class="about-logos">
+          <img src="/images/expoty.jpg" alt="Expty GmbH" class="company-logo">
+          <img src="/images/morphais.jpg" alt="Morphais" class="company-logo">
+        </div>
+      </div>
+      <div class="notes">
+        - Presentación breve
+        - Mencionar experiencia relevante
+      </div>
+    </div>
+
+    <!-- SLIDE 3: Hook + Chiste -->
+    <div id="slide-03-hook" class="step" data-x="3600" data-y="0" data-scale="1">
+      <h1>Antes de empezar...</h1>
+      <div class="hook-content">
+        <div class="counter-box">
+          <p class="counter-label">Días desde que salió el último framework de JavaScript:</p>
+          <p class="counter-number">0</p>
+        </div>
+        <div class="objective">
+          <h2>El verdadero objetivo de hoy</h2>
+          <p>Entender cómo funciona la herramienta que ya usan</p>
+          <p>y deje de ser una "caja negra mágica"</p>
+        </div>
+      </div>
+      <div class="notes">
+        - [Contador grande en monospace centrado]
+        - [Pause para risas - tono irónico]
+        - Delivery: seco, medio sarcástico
+        - Seguimiento inmediato:
+        - [Caja negra visual → se abre lentamente revelando el interior]
+        - [Transición suave al problema real]
+      </div>
+    </div>
+
+    <!-- SLIDE 4: El Problema -->
+    <div id="slide-04-problem" class="step" data-x="5400" data-y="0" data-scale="1">
+      <h1>El DOM es lento</h1>
+      <div class="problem-content">
+        <p class="highlight-text">Cada manipulación = Reflow + Repaint</p>
+        <pre><code class="language-javascript">// Esto es caro:
+for(let i = 0; i &lt; 1000; i++) {
+  element.innerHTML += `&lt;div&gt;${i}&lt;/div&gt;`;
+}
+// Resultado: 1000 reflows, 1000 repaints</code></pre>
+        <div class="concepts">
+          <div class="concept">
+            <h3>Reflow</h3>
+            <p>El navegador recalcula el layout (posición y tamaño de elementos)</p>
+            <p class="example">Ej: Cambiar width, height, agregar/quitar elementos</p>
+          </div>
+          <div class="concept">
+            <h3>Repaint</h3>
+            <p>El navegador vuelve a dibujar los píxeles</p>
+            <p class="example">Ej: Cambiar color, background, visibility</p>
+          </div>
+        </div>
+        <div class="analogy">
+          <h3>La analogía del chef</h3>
+          <div class="analogy-boxes">
+            <div class="analogy-item">
+              <h4>DOM Directo:</h4>
+              <p>Chef recibe pedido → Tira toda la comida → Cocina todo de nuevo</p>
+            </div>
+            <div class="analogy-item">
+              <h4>Con VDOM:</h4>
+              <p>Chef compara pedidos → Solo cambia lo diferente</p>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="notes">
+        - [Animación mostrando el árbol DOM siendo reconstruido nodo por nodo]
+        - [Visual del navegador trabajando en exceso]
+        - Explicar brevemente qué es reflow y repaint
+        - [Benchmark visual: barra de carga lenta vs rápida]
+        - [Split screen mostrando la diferencia de performance]
+        - **Transición:** "¿Cómo resolvemos esto?"
+      </div>
+    </div>
+
+    <!-- SLIDE 5: La Solución -->
+    <div id="slide-05-solution" class="step" data-x="7200" data-y="0" data-scale="1">
+      <h1>Virtual DOM</h1>
+      <div class="solution-content">
+        <p class="definition">Una copia del DOM... pero en memoria (JavaScript puro)</p>
+        <div class="comparison">
+          <div class="dom-side">
+            <h3>Real DOM</h3>
+            <pre><code class="language-html">&lt;div&gt;
+  &lt;h1&gt;Hola&lt;/h1&gt;
+  &lt;p&gt;Mundo&lt;/p&gt;
+&lt;/div&gt;</code></pre>
+          </div>
+          <div class="arrow">→</div>
+          <div class="vdom-side">
+            <h3>Virtual DOM</h3>
+            <pre><code class="language-javascript">{
+  tag: 'div',
+  props: {},
+  children: [
+    { tag: 'h1', ... },
+    { tag: 'p', ... }
+  ]
+}</code></pre>
+          </div>
+        </div>
+      </div>
+      <div class="notes">
+        - [Diagrama de dos árboles lado a lado]
+        - [Flecha animada mostrando "diff" entre ambos]
+        - Enfatizar: "Es solo un objeto JavaScript"
+      </div>
+    </div>
+
+    <!-- SLIDE 6: Tu Implementación - h() -->
+    <div id="slide-06-h-function" class="step" data-x="9000" data-y="0" data-scale="1">
+      <h1>Paso 1: Creando nodos virtuales</h1>
+      <h2>La función h()</h2>
+      <div class="code-content">
+        <pre><code class="language-typescript">interface VirtElem {
+    tag: string
+    props: Record&lt;string, any&gt;
+    children: string | VirtElem[]
+    domElem?: Element
+}
+
+export function h(
+    tag: string,
+    props: Record&lt;string, any&gt;,
+    children: string | VirtElem[]
+): VirtElem {
+    return { tag, props, children }
+}</code></pre>
+        <div class="usage">
+          <h3>Uso práctico</h3>
+          <pre><code class="language-typescript">const vnode = h('div', { class: 'container' }, [
+  h('h1', {}, 'Hola Mundo'),
+  h('p', {}, 'Esto es VDOM')
+])</code></pre>
+        </div>
+      </div>
+      <div class="notes">
+        - [Código resaltado línea por línea]
+        - [Animación: el código se transforma visualmente en un árbol]
+        - [Mostrar el objeto resultante]
+        - [Visual del árbol generado]
+      </div>
+    </div>
+
+    <!-- SLIDE 7: Tu Implementación - mount() -->
+    <div id="slide-07-mount" class="step" data-x="10800" data-y="0" data-scale="1">
+      <h1>Paso 2: Del virtual al real</h1>
+      <h2>La función mount()</h2>
+      <div class="code-content">
+        <pre><code class="language-typescript">export function mount(virtElem: VirtElem, container: Element) {
+  // 1. Crear elemento DOM
+  const elem = document.createElement(virtElem.tag);
+  virtElem.domElem = elem;
+
+  // 2. Aplicar props como atributos
+  Object.entries(virtElem.props).forEach(([key, value]) => {
+    elem.setAttribute(key, value);
+  });
+
+  // 3. Manejar children recursivamente
+  if (typeof virtElem.children === 'string') {
+    elem.textContent = virtElem.children;
+  } else {
+    virtElem.children.forEach(child => mount(child, elem));
+  }
+
+  // 4. Insertar en el DOM
+  container.appendChild(elem);
+}</code></pre>
+      </div>
+      <div class="notes">
+        - [Visual del árbol siendo "construido" nodo por nodo]
+        - [Animación mostrando la recursión paso a paso]
+        - [Números 1-4 apareciendo secuencialmente junto al código]
+      </div>
+    </div>
+
+    <!-- SLIDE 8: Tu Implementación - patch() -->
+    <div id="slide-08-patch" class="step" data-x="12600" data-y="0" data-scale="1">
+      <h1>Paso 3: El algoritmo de reconciliación</h1>
+      <p class="subtitle">El corazón del VDOM: comparar y actualizar SOLO lo necesario</p>
+      <div class="code-content">
+        <pre><code class="language-typescript">export function patch(oldElem: VirtElem, newElem: VirtElem) {
+  const domElem = (newElem.domElem = oldElem.domElem);
+  if (!domElem) return;
+
+  // CASO 1: Tags diferentes → reemplazar todo
+  if (oldElem.tag !== newElem.tag) {
+    mount(newElem, domElem.parentNode as Element);
+    unmount(oldElem);
+    return;
+  }
+
+  // CASO 2: Nuevo children es texto
+  if (typeof newElem.children === 'string') {
+    domElem.textContent = newElem.children;
+    return;
+  }
+
+  // CASO 3: Arrays de children → comparar recursivamente
+  const oldChildren = oldElem.children as VirtElem[];
+  const newChildren = newElem.children as VirtElem[];
+  const minLength = Math.min(oldChildren.length, newChildren.length);
+
+  for (let i = 0; i &lt; minLength; i++) {
+    patch(oldChildren[i], newChildren[i]);
+  }
+
+  if (oldChildren.length > newChildren.length) {
+    oldChildren.slice(minLength).forEach(unmount);
+  }
+  if (newChildren.length > oldChildren.length) {
+    newChildren.slice(minLength).forEach(child => mount(child, domElem));
+  }
+}</code></pre>
+      </div>
+      <div class="notes">
+        - [Diagrama animado mostrando los 3 casos]
+        - [Resaltar CASO 1, CASO 2, CASO 3 con colores diferentes]
+        - [Animación de árbol antes/después mostrando qué nodos cambian]
+        - **Punto clave:** "Noten: solo tocamos lo que cambió"
+      </div>
+    </div>
+
+    <!-- SLIDE 9: Demo en Vivo -->
+    <div id="slide-09-demo" class="step" data-x="14400" data-y="0" data-scale="1">
+      <h1>Demo en vivo</h1>
+      <div class="demo-container">
+        <div class="demo-code">
+          <pre><code class="language-typescript" id="demo-code">// Estado inicial
+const v1 = h('div', { class: 'container' }, [
+  h('span', {}, 'Hola'),
+  h('span', {}, 'Mundo')
+]);
+
+// Nuevo estado
+const v2 = h('div', { class: 'container' }, [
+  h('h1', {}, '¡Cambiado!'),
+  h('p', {}, 'Esto es VDOM')
+]);
+
+// Montar inicial
+mount(v1, document.getElementById('app'));
+
+// Simular update
+setTimeout(() => {
+  patch(v1, v2);  // ← Solo cambia lo necesario
+}, 3000);</code></pre>
+          <div class="demo-controls">
+            <button id="btn-run" class="btn btn-primary">Ejecutar</button>
+            <div class="slider-container">
+              <label for="timeout-slider">Tiempo: <span id="timeout-value">3000</span>ms</label>
+              <input type="range" id="timeout-slider" min="500" max="5000" step="500" value="3000">
+            </div>
+            <div class="toggle-container">
+              <label>
+                <input type="checkbox" id="toggle-vdom" checked>
+                <span>Usar VDOM</span>
+              </label>
+            </div>
+          </div>
+        </div>
+        <div class="demo-result">
+          <div id="demo-app"></div>
+          <div id="demo-inspector"></div>
+        </div>
+      </div>
+      <div class="notes">
+        - [Panel dividido: código a la izquierda, resultado a la derecha]
+        - [Inspector del DOM mostrando solo los nodos que cambian - resaltados en verde/rojo]
+        - [Animación lenta del patch() para que se vea qué hace]
+      </div>
+    </div>
+
+    <!-- SLIDE 10: Benchmarks -->
+    <div id="slide-10-benchmarks" class="step" data-x="16200" data-y="0" data-scale="1">
+      <h1>Rendimiento: VDOM vs DOM directo</h1>
+      <div class="benchmark-content">
+        <table class="benchmark-table">
+          <thead>
+            <tr>
+              <th>Operación</th>
+              <th>DOM Directo</th>
+              <th>Con VDOM</th>
+              <th>Mejora</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>1000 updates</td>
+              <td>850ms</td>
+              <td>12ms</td>
+              <td class="highlight">70x</td>
+            </tr>
+            <tr>
+              <td>Lista de 500 items</td>
+              <td>1.2s</td>
+              <td>45ms</td>
+              <td class="highlight">26x</td>
+            </tr>
+            <tr>
+              <td>Cambio de 1 atributo</td>
+              <td>15ms</td>
+              <td>0.1ms</td>
+              <td class="highlight">150x</td>
+            </tr>
+          </tbody>
+        </table>
+        <p class="disclaimer">"Números ilustrativos - dependen del caso de uso"</p>
+        <div class="when-matters">
+          <h3>Cuándo más importa</h3>
+          <ul>
+            <li>Listas grandes que cambian frecuentemente</li>
+            <li>Updates rápidos (cada 16ms)</li>
+            <li>Aplicaciones complejas con mucho estado</li>
+          </ul>
+          <h3>Cuándo no importa</h3>
+          <ul>
+            <li>Páginas estáticas</li>
+            <li>Formularios simples</li>
+            <li>Landing pages</li>
+          </ul>
+        </div>
+      </div>
+      <div class="notes">
+        - [Gráfico de barras comparativo animado]
+        - [Barras creciendo progresivamente]
+      </div>
+    </div>
+
+    <!-- SLIDE 11: Tu VDOM vs React -->
+    <div id="slide-11-comparison" class="step" data-x="18000" data-y="0" data-scale="1">
+      <h1>Lo que React tiene de más</h1>
+      <div class="comparison-content">
+        <table class="comparison-table">
+          <thead>
+            <tr>
+              <th>Feature</th>
+              <th>Tu Implementación</th>
+              <th>React</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>Keys para listas</td>
+              <td class="no">✗</td>
+              <td class="yes">✓</td>
+            </tr>
+            <tr>
+              <td>Fragments (&lt;&gt;...&lt;/&gt;)</td>
+              <td class="no">✗</td>
+              <td class="yes">✓</td>
+            </tr>
+            <tr>
+              <td>Event delegation</td>
+              <td class="no">✗</td>
+              <td class="yes">✓</td>
+            </tr>
+            <tr>
+              <td>Fiber (concurrencia)</td>
+              <td class="no">✗</td>
+              <td class="yes">✓</td>
+            </tr>
+            <tr>
+              <td>Batch updates</td>
+              <td class="no">✗</td>
+              <td class="yes">✓</td>
+            </tr>
+            <tr>
+              <td>DevTools</td>
+              <td class="no">✗</td>
+              <td class="yes">✓</td>
+            </tr>
+          </tbody>
+        </table>
+        <p class="message">"Entendimos el 20% que da el 80% del valor"</p>
+        <p class="message">"No necesitamos implementarlo todo para comprenderlo"</p>
+        <div class="vue-info">
+          <h3>¿Y Vue?</h3>
+          <ul>
+            <li>Vue 2: VDOM clásico (similar a tu implementación)</li>
+            <li>Vue 3: VDOM + Compiler + Signals</li>
+            <li>Futuro: Menos VDOM, más compile-time optimization</li>
+          </ul>
+        </div>
+      </div>
+      <div class="notes">
+        - [Tabla apareciendo fila por fila]
+      </div>
+    </div>
+
+    <!-- SLIDE 12: ¿Por qué NO VDOM? -->
+    <div id="slide-12-evolution" class="step" data-x="19800" data-y="0" data-scale="1">
+      <h1>La evolución del frontend</h1>
+      <div class="timeline">
+        <div class="timeline-item">
+          <span class="year">2010</span>
+          <span class="tech">jQuery</span>
+          <span class="desc">manipulación directa</span>
+        </div>
+        <div class="timeline-item">
+          <span class="year">2013</span>
+          <span class="tech">React</span>
+          <span class="desc">VDOM</span>
+        </div>
+        <div class="timeline-item">
+          <span class="year">2016</span>
+          <span class="tech">Vue 2</span>
+          <span class="desc">VDOM</span>
+        </div>
+        <div class="timeline-item">
+          <span class="year">2019</span>
+          <span class="tech">Svelte</span>
+          <span class="desc">compile-time</span>
+        </div>
+        <div class="timeline-item">
+          <span class="year">2023</span>
+          <span class="tech">Vue 3 / SolidJS</span>
+          <span class="desc">Signals</span>
+        </div>
+      </div>
+      <div class="overkill">
+        <h3>Cuándo el VDOM es overkill</h3>
+        <ul>
+          <li>Apps pequeñas (usan más memoria del necesario)</li>
+          <li>Landing pages (carga extra innecesaria)</li>
+          <li>Apps con updates poco frecuentes</li>
+        </ul>
+      </div>
+      <div class="alternatives">
+        <h3>Alternativas modernas</h3>
+        <ul>
+          <li><strong>Svelte:</strong> Compila a código vanilla, sin runtime</li>
+          <li><strong>SolidJS:</strong> Signals + VDOM selectivo</li>
+          <li><strong>Vue 3:</strong> Compiler optimiza antes del runtime</li>
+        </ul>
+      </div>
+      <div class="notes">
+        - [Timeline visual de la evolución]
+        - [Flechas mostrando la tendencia]
+        - [Benchmarks mostrando: Vanilla > Frameworks modernos > VDOM tradicional]
+        - "A veces, menos abstracción = más performance"
+      </div>
+    </div>
+
+    <!-- SLIDE 13: Recursos y Cierre -->
+    <div id="slide-13-closing" class="step" data-x="21600" data-y="0" data-scale="1">
+      <h1>Recursos</h1>
+      <div class="resources">
+        <ul>
+          <li>Código completo: github.com/tuusuario/vdom-demo</li>
+          <li>"How React Reconciliation Works"</li>
+          <li>"Building a Virtual DOM from Scratch"</li>
+          <li>Documentación de Vue - Reactivity Fundamentals</li>
+        </ul>
+      </div>
+      <div class="tldr">
+        <h2>TL;DR</h2>
+        <ul>
+          <li>VDOM = Representación en memoria del DOM</li>
+          <li>Reconciliación = Comparar y actualizar eficientemente</li>
+          <li>Entenderlo te hace mejor desarrollador, aunque no lo implementes</li>
+        </ul>
+      </div>
+      <div class="closing">
+        <h1>¿Preguntas?</h1>
+        <p class="joke">Días desde que salió el último framework: probablemente 0</p>
+        <p class="joke-sub">Pero ahora entienden cómo funcionan</p>
+      </div>
+      <div class="notes">
+        - [QR code grande a tu repo]
+        - [Links clickeables si es digital]
+        - Sonrisa, abierto a preguntas
+        - [Volver al chiste del contador - cierre en círculo]
+      </div>
+    </div>
+
+    <!-- Overview -->
+    <div id="overview" class="step" data-x="10800" data-y="0" data-scale="3">
+      <p>Overview - Presiona ESC para ver</p>
+    </div>
+
+  </div>
+
+  <script type="module" src="/src/main.ts"></script>
+</body>
+</html>
