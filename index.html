@@ -139,13 +139,115 @@ for(let i = 0; i &lt; 1000; i++) {
     <div id="slide-04c-analogy" class="step" data-x="6800" data-y="-400" data-z="-500" data-rotate-x="20" data-scale="1">
       <h1>La analogía del chef</h1>
       <div class="analogy-boxes">
-        <div class="analogy-item">
+        <div class="analogy-item analogy-direct-dom">
           <h4>DOM Directo:</h4>
           <p>Chef recibe pedido → Tira toda la comida → Cocina todo de nuevo</p>
+          <div class="kitchen-scene" aria-hidden="true">
+            <div class="phase-labels">
+              <span>1) Pedido</span>
+              <span>2) Comparacion</span>
+              <span>3) Aplicar cambios</span>
+            </div>
+            <div class="phase-block">
+              <div class="kitchen-stage">Pedido actual</div>
+              <div class="kitchen-pass order-pass">
+                <span class="plate">A</span>
+                <span class="plate delta">B</span>
+                <span class="plate">C</span>
+              </div>
+            </div>
+            <div class="phase-block">
+              <div class="kitchen-stage">Compara pedidos</div>
+              <div class="compare-grid">
+                <div>
+                  <div class="compare-title">Pedido viejo</div>
+                  <div class="kitchen-pass compare-pass">
+                    <span class="plate">A</span>
+                    <span class="plate delta">B</span>
+                    <span class="plate">C</span>
+                  </div>
+                </div>
+                <div>
+                  <div class="compare-title">Pedido nuevo</div>
+                  <div class="kitchen-pass compare-pass">
+                    <span class="plate">A</span>
+                    <span class="plate delta new">B*</span>
+                    <span class="plate">C</span>
+                  </div>
+                </div>
+              </div>
+              <div class="delta-chip">Delta: B</div>
+            </div>
+            <div class="phase-block">
+              <div class="kitchen-stage">Resultado</div>
+              <div class="chef-line direct-line">
+                <span class="chef-action">Tira todo</span>
+                <span class="chef-arrow">→</span>
+                <span class="chef-action">Recocina todo</span>
+              </div>
+              <div class="kitchen-pass result-pass direct-pass">
+                <span class="plate changing">A</span>
+                <span class="plate changing">B*</span>
+                <span class="plate changing">C</span>
+              </div>
+              <div class="result-chip">Cambios aplicados: 3/3</div>
+            </div>
+          </div>
         </div>
-        <div class="analogy-item">
+        <div class="analogy-item analogy-with-vdom">
           <h4>Con VDOM:</h4>
           <p>Chef compara pedidos → Solo cambia lo diferente</p>
+          <div class="kitchen-scene" aria-hidden="true">
+            <div class="phase-labels">
+              <span>1) Pedido</span>
+              <span>2) Comparacion</span>
+              <span>3) Aplicar cambios</span>
+            </div>
+            <div class="phase-block">
+              <div class="kitchen-stage">Pedido actual</div>
+              <div class="kitchen-pass order-pass">
+                <span class="plate">A</span>
+                <span class="plate delta">B</span>
+                <span class="plate">C</span>
+              </div>
+            </div>
+            <div class="phase-block">
+              <div class="kitchen-stage">Compara pedidos</div>
+              <div class="compare-grid">
+                <div>
+                  <div class="compare-title">Pedido viejo</div>
+                  <div class="kitchen-pass compare-pass">
+                    <span class="plate">A</span>
+                    <span class="plate delta">B</span>
+                    <span class="plate">C</span>
+                  </div>
+                </div>
+                <div>
+                  <div class="compare-title">Pedido nuevo</div>
+                  <div class="kitchen-pass compare-pass">
+                    <span class="plate">A</span>
+                    <span class="plate delta new">B*</span>
+                    <span class="plate">C</span>
+                  </div>
+                </div>
+              </div>
+              <div class="delta-chip">Delta: B</div>
+            </div>
+            <div class="phase-block">
+              <div class="kitchen-stage">Resultado</div>
+              <div class="chef-line vdom-line">
+                <span class="chef-action">Compara</span>
+                <span class="chef-arrow">→</span>
+                <span class="chef-action">Cambia solo B</span>
+              </div>
+              <div class="kitchen-pass result-pass vdom-pass">
+                <span class="plate">A</span>
+                <span class="plate changing">B*</span>
+                <span class="plate">C</span>
+              </div>
+              <div class="result-chip">Cambios aplicados: 1/3</div>
+            </div>
+          </div>
         </div>
       </div>
       <div class="notes">

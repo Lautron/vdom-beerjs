@@ -496,18 +496,349 @@ body {
 .analogy-boxes {
   display: flex;
   gap: 2rem;
+  margin-top: 1rem;
 }
 
 .analogy-item {
   flex: 1;
-  padding: 1.5rem;
-  background: rgba(163, 115, 247, 0.1);
-  border-radius: 8px;
+  padding: 1.5rem 1.5rem 1.8rem;
+  background: rgba(20, 28, 40, 0.75);
+  border: 2px solid rgba(87, 165, 255, 0.25);
+  border-radius: 12px;
 }
 
 .analogy-item h4 {
-  color: var(--secondary);
-  margin-bottom: 0.5rem;
+  font-size: 1.8rem;
+  margin-bottom: 0.7rem;
+}
+
+.analogy-item p {
+  font-size: 1.55rem;
+  margin-bottom: 1rem;
+}
+
+.analogy-direct-dom {
+  border-color: rgba(247, 127, 100, 0.45);
+  background: linear-gradient(140deg, rgba(70, 25, 22, 0.45), rgba(22, 16, 32, 0.75));
+}
+
+.analogy-direct-dom h4 {
+  color: var(--accent);
+}
+
+.analogy-with-vdom {
+  border-color: rgba(63, 185, 80, 0.45);
+  background: linear-gradient(140deg, rgba(18, 42, 26, 0.45), rgba(18, 22, 38, 0.75));
+}
+
+.analogy-with-vdom h4 {
+  color: var(--success);
+}
+
+.kitchen-scene {
+  margin-top: 0.75rem;
+  padding: 1rem;
+  border-radius: 10px;
+  background: rgba(7, 12, 20, 0.8);
+  border: 1px solid rgba(201, 209, 217, 0.15);
+}
+
+.phase-labels {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0.5rem;
+  margin-bottom: 0.7rem;
+}
+
+.phase-labels span {
+  font-family: var(--font-display);
+  font-size: 1.08rem;
+  text-align: center;
+  color: rgba(201, 209, 217, 0.82);
+  padding: 0.35rem 0.2rem;
+  border-radius: 999px;
+  border: 1px solid rgba(201, 209, 217, 0.2);
+  background: rgba(201, 209, 217, 0.06);
+}
+
+.phase-block {
+  margin-bottom: 0.7rem;
+}
+
+.kitchen-stage {
+  font-family: var(--font-display);
+  font-size: 1.25rem;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: rgba(201, 209, 217, 0.8);
+  margin-bottom: 0.35rem;
+}
+
+.kitchen-pass {
+  display: flex;
+  gap: 0.65rem;
+  margin-bottom: 0.55rem;
+}
+
+.compare-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.55rem;
+}
+
+.compare-title {
+  font-family: var(--font-display);
+  font-size: 1.02rem;
+  margin-bottom: 0.3rem;
+  color: rgba(201, 209, 217, 0.74);
+}
+
+.delta-chip,
+.result-chip {
+  font-family: var(--font-display);
+  font-size: 1.02rem;
+  color: rgba(235, 243, 255, 0.92);
+  display: inline-block;
+  padding: 0.2rem 0.55rem;
+  border-radius: 999px;
+  border: 1px solid rgba(201, 209, 217, 0.25);
+}
+
+.delta-chip {
+  background: rgba(87, 165, 255, 0.17);
+}
+
+.result-chip {
+  background: rgba(63, 185, 80, 0.2);
+}
+
+.result-pass {
+  margin-top: 0.6rem;
+}
+
+.plate {
+  width: 100px;
+  height: 56px;
+  border-radius: 999px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-family: var(--font-display);
+  font-size: 1.6rem;
+  font-weight: 700;
+  border: 2px solid rgba(201, 209, 217, 0.25);
+  background: linear-gradient(135deg, #27354a, #324765);
+  color: #ebf3ff;
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.08);
+}
+
+.plate.delta {
+  border-color: rgba(255, 210, 83, 0.5);
+}
+
+.plate.delta.new {
+  background: linear-gradient(135deg, #365f30, #3e7d47);
+  border-color: rgba(63, 185, 80, 0.6);
+}
+
+.chef-line {
+  min-height: 42px;
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+}
+
+.chef-action {
+  display: inline-block;
+  padding: 0.5rem 1rem;
+  border-radius: 999px;
+  font-size: 1.35rem;
+  font-family: var(--font-display);
+  background: rgba(201, 209, 217, 0.12);
+  color: var(--text);
+}
+
+.chef-arrow {
+  font-size: 1.5rem;
+  color: rgba(201, 209, 217, 0.75);
+}
+
+.step.present .analogy-item .phase-labels span:nth-child(1) {
+  animation: phasePulseOne 15s ease-in-out infinite;
+}
+
+.step.present .analogy-item .phase-labels span:nth-child(2) {
+  animation: phasePulseTwo 15s ease-in-out infinite;
+}
+
+.step.present .analogy-item .phase-labels span:nth-child(3) {
+  animation: phasePulseThree 15s ease-in-out infinite;
+}
+
+.step.present .analogy-direct-dom .result-pass .plate {
+  animation: directReset 15s ease-in-out infinite;
+}
+
+.step.present .analogy-direct-dom .result-pass .plate:nth-child(2) {
+  animation-delay: 0.12s;
+}
+
+.step.present .analogy-direct-dom .result-pass .plate:nth-child(3) {
+  animation-delay: 0.24s;
+}
+
+.step.present .analogy-direct-dom .direct-line .chef-action,
+.step.present .analogy-direct-dom .result-chip {
+  animation: directActions 15s ease-in-out infinite;
+}
+
+.step.present .analogy-direct-dom .direct-line .chef-action:last-child {
+  animation-delay: 0.35s;
+}
+
+.step.present .analogy-with-vdom .result-pass .changing {
+  animation: patchSinglePlate 15s ease-in-out infinite;
+}
+
+.step.present .analogy-with-vdom .result-pass .plate:not(.changing) {
+  animation: stablePlates 15s ease-in-out infinite;
+}
+
+.step.present .analogy-with-vdom .vdom-line .chef-action:first-child {
+  animation: compareAction 15s ease-in-out infinite;
+}
+
+.step.present .analogy-with-vdom .vdom-line .chef-action:last-child {
+  animation: patchAction 15s ease-in-out infinite;
+}
+
+.step.present .analogy-item .compare-grid .plate.delta,
+.step.present .analogy-item .delta-chip {
+  animation: comparePulse 15s ease-in-out infinite;
+}
+
+@keyframes phasePulseOne {
+  0%, 31%, 100% {
+    background: rgba(201, 209, 217, 0.06);
+    border-color: rgba(201, 209, 217, 0.2);
+  }
+  7%, 24% {
+    background: rgba(87, 165, 255, 0.26);
+    border-color: rgba(87, 165, 255, 0.5);
+  }
+}
+
+@keyframes phasePulseTwo {
+  0%, 31%, 100% {
+    background: rgba(201, 209, 217, 0.06);
+    border-color: rgba(201, 209, 217, 0.2);
+  }
+  35%, 58% {
+    background: rgba(87, 165, 255, 0.26);
+    border-color: rgba(87, 165, 255, 0.5);
+  }
+}
+
+@keyframes phasePulseThree {
+  0%, 63%, 100% {
+    background: rgba(201, 209, 217, 0.06);
+    border-color: rgba(201, 209, 217, 0.2);
+  }
+  67%, 92% {
+    background: rgba(87, 165, 255, 0.26);
+    border-color: rgba(87, 165, 255, 0.5);
+  }
+}
+
+@keyframes comparePulse {
+  0%, 34%, 100% {
+    box-shadow: none;
+  }
+  41%, 56% {
+    box-shadow: 0 0 0 3px rgba(255, 210, 83, 0.36);
+  }
+}
+
+@keyframes directReset {
+  0%, 66%, 100% {
+    transform: translateY(0) scale(1);
+    opacity: 1;
+    background: linear-gradient(135deg, #27354a, #324765);
+  }
+  73% {
+    transform: translateY(-18px) scale(0.75);
+    opacity: 0.12;
+    background: linear-gradient(135deg, #5a2420, #6d2f28);
+  }
+  84% {
+    transform: translateY(10px) scale(0.82);
+    opacity: 0.45;
+  }
+  92% {
+    transform: translateY(0) scale(1.03);
+    opacity: 1;
+    background: linear-gradient(135deg, #314c2f, #3d6440);
+  }
+}
+
+@keyframes directActions {
+  0%, 66%, 100% {
+    transform: translateY(0);
+    background: rgba(201, 209, 217, 0.12);
+    color: var(--text);
+  }
+  71%, 89% {
+    transform: translateY(-3px) scale(1.04);
+    background: rgba(247, 127, 100, 0.3);
+    color: #fff2ee;
+  }
+}
+
+@keyframes patchSinglePlate {
+  0%, 66%, 100% {
+    transform: translateY(0) scale(1);
+    box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.08);
+    background: linear-gradient(135deg, #27354a, #324765);
+  }
+  74% {
+    transform: translateY(-7px) scale(1.06);
+    box-shadow: 0 0 0 3px rgba(63, 185, 80, 0.45);
+    background: linear-gradient(135deg, #254b2c, #32703f);
+  }
+  90% {
+    transform: translateY(0) scale(1);
+    box-shadow: 0 0 0 1px rgba(63, 185, 80, 0.2);
+    background: linear-gradient(135deg, #2e5e35, #3f7d46);
+  }
+}
+
+@keyframes stablePlates {
+  0%, 100% {
+    opacity: 1;
+  }
+  74%, 90% {
+    opacity: 0.78;
+  }
+}
+
+@keyframes compareAction {
+  0%, 34%, 60%, 100% {
+    background: rgba(201, 209, 217, 0.12);
+  }
+  38%, 56% {
+    background: rgba(87, 165, 255, 0.32);
+    color: #edf6ff;
+  }
+}
+
+@keyframes patchAction {
+  0%, 66%, 100% {
+    background: rgba(201, 209, 217, 0.12);
+  }
+  75%, 92% {
+    background: rgba(63, 185, 80, 0.32);
+    color: #ecfff0;
+  }
 }
 
 /* Solution Slide */
@@ -997,5 +1328,43 @@ pre code.hljs {
   .step p,
   .step li {
     font-size: 1.4rem;
+  }
+
+  .analogy-boxes {
+    flex-direction: column;
+  }
+
+  .plate {
+    width: 78px;
+    height: 44px;
+    font-size: 1.15rem;
+  }
+
+  .phase-labels span {
+    font-size: 0.92rem;
+  }
+
+  .kitchen-stage {
+    font-size: 0.96rem;
+  }
+
+  .compare-title,
+  .delta-chip,
+  .result-chip {
+    font-size: 0.82rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .step.present .analogy-item .phase-labels span,
+  .step.present .analogy-item .compare-grid .plate.delta,
+  .step.present .analogy-item .delta-chip,
+  .step.present .analogy-direct-dom .direct-pass .plate,
+  .step.present .analogy-direct-dom .direct-line .chef-action,
+  .step.present .analogy-direct-dom .result-chip,
+  .step.present .analogy-with-vdom .vdom-pass .changing,
+  .step.present .analogy-with-vdom .vdom-pass .plate:not(.changing),
+  .step.present .analogy-with-vdom .vdom-line .chef-action {
+    animation: none;
   }
 }
