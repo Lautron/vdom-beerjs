@@ -917,6 +917,286 @@ body {
   margin-bottom: 1rem;
 }
 
+/* Mount walkthrough slide */
+.mount-explainer {
+  display: grid;
+  grid-template-columns: 1.1fr 1fr;
+  gap: 1.5rem;
+  align-items: stretch;
+}
+
+.mount-code pre {
+  height: 100%;
+}
+
+.mount-visual {
+  background: linear-gradient(160deg, rgba(16, 24, 38, 0.95), rgba(10, 16, 28, 0.92));
+  border: 2px solid rgba(87, 165, 255, 0.3);
+  border-radius: 12px;
+  padding: 1.2rem;
+  display: flex;
+  flex-direction: column;
+  gap: 1.2rem;
+}
+
+.mount-steps {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.8rem;
+}
+
+.mount-step-item {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  border-radius: 999px;
+  border: 2px solid rgba(201, 209, 217, 0.22);
+  background: rgba(201, 209, 217, 0.06);
+  padding: 0.6rem 1rem;
+}
+
+.mount-step-item .step-number {
+  font-family: var(--font-display);
+  font-size: 1.3rem;
+  font-weight: 700;
+  width: 2rem;
+  height: 2rem;
+  border-radius: 50%;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border: 2px solid rgba(201, 209, 217, 0.4);
+  background: rgba(201, 209, 217, 0.15);
+}
+
+.mount-step-item .step-label {
+  font-family: var(--font-display);
+  font-size: 1.3rem;
+  font-weight: 600;
+  color: rgba(235, 243, 255, 0.94);
+}
+
+.mount-scene {
+  flex: 1;
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 0.6rem;
+}
+
+.mount-lane {
+  border: 2px solid rgba(201, 209, 217, 0.15);
+  border-radius: 10px;
+  background: rgba(201, 209, 217, 0.04);
+  padding: 0.8rem 1rem;
+}
+
+.mount-lane .lane-title {
+  font-family: var(--font-display);
+  font-size: 1.1rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: rgba(201, 209, 217, 0.85);
+  margin-bottom: 0.6rem;
+}
+
+.vnode-chip,
+.final-node {
+  font-family: var(--font-display);
+  font-size: 1.2rem;
+  font-weight: 600;
+  border-radius: 999px;
+  padding: 0.5rem 1rem;
+  display: inline-flex;
+  align-items: center;
+}
+
+.vnode-chip {
+  color: #edf6ff;
+  border: 1px solid rgba(87, 165, 255, 0.45);
+  background: rgba(87, 165, 255, 0.22);
+}
+
+.dom-node-shell {
+  border: 2px dashed rgba(201, 209, 217, 0.35);
+  border-radius: 10px;
+  background: rgba(13, 17, 23, 0.78);
+  padding: 0.8rem;
+  min-height: 110px;
+}
+
+.node-tag {
+  font-family: var(--font-display);
+  font-size: 1.2rem;
+  font-weight: 600;
+  color: rgba(201, 209, 217, 0.95);
+}
+
+.node-props,
+.node-children {
+  margin-top: 0.6rem;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.prop-chip,
+.child-chip {
+  font-family: var(--font-display);
+  font-size: 1.1rem;
+  font-weight: 500;
+  border-radius: 999px;
+  padding: 0.4rem 0.8rem;
+  color: #ecfff0;
+}
+
+.prop-chip {
+  border: 1px solid rgba(87, 165, 255, 0.5);
+  background: rgba(87, 165, 255, 0.2);
+}
+
+.child-chip {
+  border: 1px solid rgba(63, 185, 80, 0.52);
+  background: rgba(63, 185, 80, 0.2);
+}
+
+.dom-container-box {
+  border-radius: 10px;
+  border: 2px solid rgba(201, 209, 217, 0.28);
+  background: rgba(13, 17, 23, 0.9);
+  padding: 0.8rem;
+  min-height: 80px;
+}
+
+.container-label {
+  font-family: var(--font-display);
+  font-size: 1rem;
+  font-weight: 600;
+  color: rgba(201, 209, 217, 0.85);
+  display: inline-block;
+  margin-bottom: 0.5rem;
+}
+
+.final-node {
+  color: #ecfff0;
+  border: 1px solid rgba(63, 185, 80, 0.52);
+  background: rgba(63, 185, 80, 0.2);
+}
+
+#slide-07-mount.step.present .mount-step-item.step-1 {
+  animation: mountStepActive 15s ease-in-out infinite;
+}
+
+#slide-07-mount.step.present .mount-step-item.step-2 {
+  animation: mountStepActive 15s ease-in-out infinite;
+  animation-delay: 3.75s;
+}
+
+#slide-07-mount.step.present .mount-step-item.step-3 {
+  animation: mountStepActive 15s ease-in-out infinite;
+  animation-delay: 7.5s;
+}
+
+#slide-07-mount.step.present .mount-step-item.step-4 {
+  animation: mountStepActive 15s ease-in-out infinite;
+  animation-delay: 11.25s;
+}
+
+#slide-07-mount.step.present .dom-node-shell {
+  animation: mountNodeBuild 15s ease-in-out infinite;
+  transform-origin: top left;
+}
+
+#slide-07-mount.step.present .prop-chip {
+  animation: mountPropsAttach 15s ease-in-out infinite;
+}
+
+#slide-07-mount.step.present .child-chip.child-1 {
+  animation: mountChildSpawnOne 15s ease-in-out infinite;
+}
+
+#slide-07-mount.step.present .child-chip.child-2 {
+  animation: mountChildSpawnTwo 15s ease-in-out infinite;
+}
+
+#slide-07-mount.step.present .final-node {
+  animation: mountAppend 15s ease-in-out infinite;
+}
+
+@keyframes mountStepActive {
+  0%, 18%, 100% {
+    background: rgba(201, 209, 217, 0.06);
+    border-color: rgba(201, 209, 217, 0.22);
+    box-shadow: none;
+  }
+  4%, 14% {
+    background: rgba(87, 165, 255, 0.28);
+    border-color: rgba(87, 165, 255, 0.52);
+    box-shadow: 0 0 0 2px rgba(87, 165, 255, 0.18);
+  }
+}
+
+@keyframes mountNodeBuild {
+  0%, 18%, 100% {
+    opacity: 0.9;
+    transform: scale(0.97) translateY(6px);
+    border-color: rgba(201, 209, 217, 0.24);
+  }
+  4%, 14% {
+    opacity: 1;
+    transform: scale(1) translateY(0);
+    border-color: rgba(87, 165, 255, 0.5);
+  }
+}
+
+@keyframes mountPropsAttach {
+  0%, 24%, 100% {
+    opacity: 0;
+    transform: translateY(-6px);
+  }
+  29%, 44% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes mountChildSpawnOne {
+  0%, 49%, 100% {
+    opacity: 0;
+    transform: translateX(-8px) scale(0.92);
+  }
+  54%, 68% {
+    opacity: 1;
+    transform: translateX(0) scale(1);
+  }
+}
+
+@keyframes mountChildSpawnTwo {
+  0%, 54%, 100% {
+    opacity: 0;
+    transform: translateX(-8px) scale(0.92);
+  }
+  59%, 72% {
+    opacity: 1;
+    transform: translateX(0) scale(1);
+  }
+}
+
+@keyframes mountAppend {
+  0%, 74%, 100% {
+    opacity: 0.15;
+    transform: translateX(-30px) scale(0.94);
+    border-color: rgba(201, 209, 217, 0.2);
+    background: rgba(201, 209, 217, 0.08);
+  }
+  79%, 96% {
+    opacity: 1;
+    transform: translateX(0) scale(1);
+    border-color: rgba(63, 185, 80, 0.56);
+    background: rgba(63, 185, 80, 0.24);
+  }
+}
+
 /* Demo Slide */
 .demo-container {
   display: flex;
@@ -1330,6 +1610,30 @@ pre code.hljs {
     font-size: 1.4rem;
   }
 
+  .mount-explainer {
+    grid-template-columns: 1fr;
+  }
+
+  .mount-steps {
+    grid-template-columns: 1fr;
+  }
+
+  .mount-step-item .step-label {
+    font-size: 0.76rem;
+  }
+
+  .mount-lane .lane-title,
+  .vnode-chip,
+  .final-node,
+  .node-tag {
+    font-size: 0.72rem;
+  }
+
+  .prop-chip,
+  .child-chip {
+    font-size: 0.64rem;
+  }
+
   .analogy-boxes {
     flex-direction: column;
   }
@@ -1364,7 +1668,12 @@ pre code.hljs {
   .step.present .analogy-direct-dom .result-chip,
   .step.present .analogy-with-vdom .vdom-pass .changing,
   .step.present .analogy-with-vdom .vdom-pass .plate:not(.changing),
-  .step.present .analogy-with-vdom .vdom-line .chef-action {
+  .step.present .analogy-with-vdom .vdom-line .chef-action,
+  #slide-07-mount.step.present .mount-step-item,
+  #slide-07-mount.step.present .dom-node-shell,
+  #slide-07-mount.step.present .prop-chip,
+  #slide-07-mount.step.present .child-chip,
+  #slide-07-mount.step.present .final-node {
     animation: none;
   }
 }

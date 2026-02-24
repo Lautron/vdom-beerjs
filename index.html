@@ -336,8 +336,9 @@ export function h(
     <div id="slide-07-mount" class="step" data-x="11500" data-y="-200" data-z="0" data-rotate-x="-10" data-scale="1">
       <h1>Paso 2: Del virtual al real</h1>
       <h2>La función mount()</h2>
-      <div class="code-content">
-        <pre><code class="language-typescript">export function mount(virtElem: VirtElem, container: Element) {
+      <div class="mount-explainer">
+        <div class="code-content mount-code">
+          <pre><code class="language-typescript">export function mount(virtElem: VirtElem, container: Element) {
   // 1. Crear elemento DOM
   const elem = document.createElement(virtElem.tag);
   virtElem.domElem = elem;
@@ -357,6 +358,44 @@ export function h(
   // 4. Insertar en el DOM
   container.appendChild(elem);
 }</code></pre>
+        </div>
+        <div class="mount-visual" aria-hidden="true">
+          <div class="mount-steps">
+            <div class="mount-step-item step-1"><span class="step-number">1</span><span class="step-label">createElement()</span></div>
+            <div class="mount-step-item step-2"><span class="step-number">2</span><span class="step-label">setAttribute()</span></div>
+            <div class="mount-step-item step-3"><span class="step-number">3</span><span class="step-label">children recursion</span></div>
+            <div class="mount-step-item step-4"><span class="step-number">4</span><span class="step-label">appendChild()</span></div>
+          </div>
+
+          <div class="mount-scene">
+            <div class="mount-lane source-lane">
+              <p class="lane-title">Virtual node</p>
+              <div class="vnode-chip">div.container</div>
+            </div>
+
+            <div class="mount-lane build-lane">
+              <p class="lane-title">Building node</p>
+              <div class="dom-node-shell">
+                <div class="node-tag">&lt;div&gt;</div>
+                <div class="node-props">
+                  <span class="prop-chip">class="container"</span>
+                </div>
+                <div class="node-children">
+                  <span class="child-chip child-1">&lt;span&gt;Hola&lt;/span&gt;</span>
+                  <span class="child-chip child-2">&lt;span&gt;Mundo&lt;/span&gt;</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="mount-lane target-lane">
+              <p class="lane-title">Real DOM container</p>
+              <div class="dom-container-box">
+                <span class="container-label">#app</span>
+                <div class="final-node">&lt;div class="container"&gt;...&lt;/div&gt;</div>
+              </div>
+            </div>
+          </div>
+        </div>
       </div>
       <div class="notes">
         - [Visual del árbol siendo "construido" nodo por nodo]
