@@ -893,6 +893,18 @@ body {
   gap: 1.5rem;
 }
 
+.code-signatures {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1.5rem;
+  align-items: stretch;
+}
+
+.code-signatures pre {
+  height: 100%;
+  margin: 0;
+}
+
 .code-content pre {
   background: var(--code-bg);
   border-radius: 8px;
@@ -1611,6 +1623,10 @@ pre code.hljs {
   }
 
   .mount-explainer {
+    grid-template-columns: 1fr;
+  }
+
+  .code-signatures {
     grid-template-columns: 1fr;
   }
 

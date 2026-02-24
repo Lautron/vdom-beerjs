@@ -302,20 +302,21 @@ for(let i = 0; i &lt; 1000; i++) {
       <h1>Paso 1: Creando nodos virtuales</h1>
       <h2>La función h()</h2>
       <div class="code-content">
-        <pre><code class="language-typescript">interface VirtElem {
-    tag: string
-    props: Record&lt;string, any&gt;
-    children: string | VirtElem[]
-    domElem?: Element
-}
-
-export function h(
+        <div class="code-signatures">
+          <pre><code class="language-typescript">export function h(
     tag: string,
     props: Record&lt;string, any&gt;,
     children: string | VirtElem[]
 ): VirtElem {
     return { tag, props, children }
 }</code></pre>
+          <pre><code class="language-typescript">interface VirtElem {
+    tag: string
+    props: Record&lt;string, any&gt;
+    children: string | VirtElem[]
+    domElem?: Element
+}</code></pre>
+        </div>
         <div class="usage">
           <h3>Uso práctico</h3>
           <pre><code class="language-typescript">const vnode = h('div', { class: 'container' }, [
