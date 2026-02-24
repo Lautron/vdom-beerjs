@@ -1,4 +1,5 @@
 import 'impress.js/js/impress.js';
+import 'highlight.js/styles/github-dark.css';
 import { initDemoOnSlide } from './vdom/demo';
 
 declare global {
