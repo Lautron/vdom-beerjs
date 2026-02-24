@@ -67,11 +67,16 @@
     <div id="slide-03a-objective" class="step" data-x="4500" data-y="300" data-z="0" data-rotate-x="10" data-scale="1.2">
       <h1>El verdadero objetivo de hoy</h1>
       <div class="black-box-container">
-        <div class="black-box">
-          <span class="box-icon">?</span>
-        </div>
         <p class="objective-text">Entender cómo funciona la herramienta que ya usan</p>
         <p class="objective-text-sub">y deje de ser una "caja negra mágica"</p>
+        <div class="black-box">
+          <span class="box-icon">?</span>
+          <div class="framework-logos">
+            <img src="https://cdn.jsdelivr.net/npm/simple-icons@v13.21.0/icons/react.svg" alt="React" class="framework-logo react-logo">
+            <img src="https://cdn.jsdelivr.net/npm/simple-icons@v13.21.0/icons/vuedotjs.svg" alt="Vue" class="framework-logo vue-logo">
+            <img src="https://cdn.jsdelivr.net/npm/simple-icons@v13.21.0/icons/preact.svg" alt="Preact" class="framework-logo preact-logo">
+          </div>
+        </div>
       </div>
       <div class="notes">
         - [Caja negra visual → se abre lentamente revelando el interior]
@@ -100,24 +105,17 @@
       </div>
     </div>
 
-    <!-- SLIDE 4a: El Problema - Código -->
-    <div id="slide-04a-problem-code" class="step" data-x="6500" data-y="0" data-z="-500" data-rotate-x="20" data-scale="1">
+    <!-- SLIDE 4: El Problema - Código + Reflow + Repaint -->
+    <div id="slide-04-problem" class="step" data-x="6500" data-y="0" data-z="-500" data-rotate-x="20" data-scale="1">
       <h1>El DOM es lento</h1>
       <p class="highlight-text">Cada manipulación = Reflow + Repaint</p>
-      <pre><code class="language-javascript">// Esto es caro:
+      <div class="problem-content">
+        <pre><code class="language-javascript">// Esto es caro:
 for(let i = 0; i &lt; 1000; i++) {
   element.innerHTML += `&lt;div&gt;${i}&lt;/div&gt;`;
 }
 // Resultado: 1000 reflows, 1000 repaints</code></pre>
-      <div class="notes">
-        - [Animación mostrando el árbol DOM siendo reconstruido]
-        - Explicar el problema del ejemplo
       </div>
-    </div>
-
-    <!-- SLIDE 4b: Reflow + Repaint -->
-    <div id="slide-04b-reflow-repaint" class="step" data-x="6800" data-y="600" data-z="-500" data-rotate-x="20" data-scale="1">
-      <h1>¿Qué son?</h1>
       <div class="concepts">
         <div class="concept">
           <h3>Reflow</h3>
@@ -131,12 +129,13 @@ for(let i = 0; i &lt; 1000; i++) {
         </div>
       </div>
       <div class="notes">
-        - Explicar brevemente cada uno
+        - [Animación mostrando el árbol DOM siendo reconstruido]
+        - Explicar el problema del ejemplo
       </div>
     </div>
 
-    <!-- SLIDE 4c: Analogía del chef -->
-    <div id="slide-04c-analogy" class="step" data-x="7100" data-y="-400" data-z="-500" data-rotate-x="20" data-scale="1">
+    <!-- SLIDE 4b: Analogía del chef -->
+    <div id="slide-04c-analogy" class="step" data-x="6800" data-y="-400" data-z="-500" data-rotate-x="20" data-scale="1">
       <h1>La analogía del chef</h1>
       <div class="analogy-boxes">
         <div class="analogy-item">
@@ -154,7 +153,7 @@ for(let i = 0; i &lt; 1000; i++) {
     </div>
 
     <!-- SLIDE 5: La Solución -->
-    <div id="slide-05-solution" class="step" data-x="8500" data-y="-300" data-z="-800" data-rotate-x="-25" data-scale="1.3">
+    <div id="slide-05-solution" class="step" data-x="7500" data-y="-300" data-z="-800" data-rotate-x="-25" data-scale="1.3">
       <h1>Virtual DOM</h1>
       <div class="solution-content">
         <p class="definition">Una copia del DOM... pero en memoria (JavaScript puro)</p>
@@ -188,7 +187,7 @@ for(let i = 0; i &lt; 1000; i++) {
     </div>
 
     <!-- SLIDE 6: Tu Implementación - h() -->
-    <div id="slide-06-h-function" class="step" data-x="10500" data-y="400" data-z="0" data-rotate-x="15" data-scale="1">
+    <div id="slide-06-h-function" class="step" data-x="9500" data-y="400" data-z="0" data-rotate-x="15" data-scale="1">
       <h1>Paso 1: Creando nodos virtuales</h1>
       <h2>La función h()</h2>
       <div class="code-content">
@@ -223,7 +222,7 @@ export function h(
     </div>
 
     <!-- SLIDE 7: Tu Implementación - mount() -->
-    <div id="slide-07-mount" class="step" data-x="12500" data-y="-200" data-z="0" data-rotate-x="-10" data-scale="1">
+    <div id="slide-07-mount" class="step" data-x="11500" data-y="-200" data-z="0" data-rotate-x="-10" data-scale="1">
       <h1>Paso 2: Del virtual al real</h1>
       <h2>La función mount()</h2>
       <div class="code-content">
@@ -255,10 +254,10 @@ export function h(
       </div>
     </div>
 
-    <!-- SLIDE 8: Tu Implementación - patch() -->
-    <div id="slide-08-patch" class="step" data-x="14500" data-y="0" data-z="-300" data-rotate-x="0" data-scale="1.5">
-      <h1>Paso 3: El algoritmo de reconciliación</h1>
-      <p class="subtitle">El corazón del VDOM: comparar y actualizar SOLO lo necesario</p>
+    <!-- SLIDE 8a: patch() - CASO 1 -->
+    <div id="slide-08a-patch" class="step" data-x="14500" data-y="0" data-z="-300" data-rotate-x="0" data-scale="1.2">
+      <h1> Paso 3: Reconciliación - CASO 1</h1>
+      <p class="highlight-text case-1">Tags diferentes → Reemplazar todo</p>
       <div class="code-content">
         <pre><code class="language-typescript">export function patch(oldElem: VirtElem, newElem: VirtElem) {
   const domElem = (newElem.domElem = oldElem.domElem);
@@ -270,13 +269,43 @@ export function h(
     unmount(oldElem);
     return;
   }
+  // ...continúa en siguiente slide
+}</code></pre>
+      </div>
+      <div class="notes">
+        - Si el tag cambió, no tiene sentido comparar - directamente reemplazamos
+      </div>
+    </div>
 
+    <!-- SLIDE 8b: patch() - CASO 2 -->
+    <div id="slide-08b-patch" class="step" data-x="15500" data-y="0" data-z="-300" data-rotate-x="0" data-scale="1.2">
+      <h1> Paso 3: Reconciliación - CASO 2</h1>
+      <p class="highlight-text case-2">Nuevo children es texto → Actualizar textContent</p>
+      <div class="code-content">
+        <pre><code class="language-typescript">export function patch(oldElem: VirtElem, newElem: VirtElem) {
+  // ...código del CASO 1...
+  
   // CASO 2: Nuevo children es texto
   if (typeof newElem.children === 'string') {
     domElem.textContent = newElem.children;
     return;
   }
+  // ...continúa en siguiente slide
+}</code></pre>
+      </div>
+      <div class="notes">
+        - Si es texto simple, solo actualizamos el contenido
+      </div>
+    </div>
 
+    <!-- SLIDE 8c: patch() - CASO 3 -->
+    <div id="slide-08c-patch" class="step" data-x="16500" data-y="0" data-z="-300" data-rotate-x="0" data-scale="1.2">
+      <h1> Paso 3: Reconciliación - CASO 3</h1>
+      <p class="highlight-text case-3">Arrays de children → Comparar recursivamente</p>
+      <div class="code-content">
+        <pre><code class="language-typescript">export function patch(oldElem: VirtElem, newElem: VirtElem) {
+  // ...código de casos anteriores...
+  
   // CASO 3: Arrays de children → comparar recursivamente
   const oldChildren = oldElem.children as VirtElem[];
   const newChildren = newElem.children as VirtElem[];
@@ -295,15 +324,13 @@ export function h(
 }</code></pre>
       </div>
       <div class="notes">
-        - [Diagrama animado mostrando los 3 casos]
-        - [Resaltar CASO 1, CASO 2, CASO 3 con colores diferentes]
-        - [Animación de árbol antes/después mostrando qué nodos cambian]
-        - **Punto clave:** "Noten: solo tocamos lo que cambió"
+        - Comparamos cada hijo recursivamente
+        - Solo tocamos lo que cambió
       </div>
     </div>
 
     <!-- SLIDE 9: Demo en Vivo -->
-    <div id="slide-09-demo" class="step" data-x="16500" data-y="300" data-z="0" data-rotate-x="-20" data-scale="1">
+    <div id="slide-09-demo" class="step" data-x="17500" data-y="300" data-z="0" data-rotate-x="-20" data-scale="1">
       <h1>Demo en vivo</h1>
       <div class="demo-container">
         <div class="demo-code">
@@ -353,7 +380,7 @@ setTimeout(() => {
     </div>
 
     <!-- SLIDE 10: Benchmarks -->
-    <div id="slide-10-benchmarks" class="step" data-x="18500" data-y="-400" data-z="0" data-rotate-x="15" data-scale="1">
+    <div id="slide-10-benchmarks" class="step" data-x="19500" data-y="-400" data-z="0" data-rotate-x="15" data-scale="1">
       <h1>Rendimiento: VDOM vs DOM directo</h1>
       <div class="benchmark-content">
         <table class="benchmark-table">
@@ -409,7 +436,7 @@ setTimeout(() => {
     </div>
 
     <!-- SLIDE 11: Tu VDOM vs React -->
-    <div id="slide-11-comparison" class="step" data-x="20500" data-y="200" data-z="0" data-rotate-x="-5" data-scale="1">
+    <div id="slide-11-comparison" class="step" data-x="21500" data-y="200" data-z="0" data-rotate-x="-5" data-scale="1">
       <h1>Lo que React tiene de más</h1>
       <div class="comparison-content">
         <table class="comparison-table">
@@ -470,7 +497,7 @@ setTimeout(() => {
     </div>
 
     <!-- SLIDE 12a: Evolución del frontend -->
-    <div id="slide-12a-evolution" class="step" data-x="22500" data-y="0" data-z="-600" data-rotate-x="25" data-scale="1.2">
+    <div id="slide-12a-evolution" class="step" data-x="23500" data-y="0" data-z="-600" data-rotate-x="25" data-scale="1.2">
       <h1>La evolución del frontend</h1>
       <div class="timeline">
         <div class="timeline-item">
@@ -506,7 +533,7 @@ setTimeout(() => {
     </div>
 
     <!-- SLIDE 12b: Cuándo NO usar VDOM -->
-    <div id="slide-12b-no-vdom" class="step" data-x="22800" data-y="500" data-z="-600" data-rotate-x="25" data-scale="1">
+    <div id="slide-12b-no-vdom" class="step" data-x="23800" data-y="500" data-z="-600" data-rotate-x="25" data-scale="1">
       <h1>¿Cuándo el VDOM es overkill?</h1>
       <div class="overkill">
         <ul>
@@ -529,7 +556,7 @@ setTimeout(() => {
     </div>
 
     <!-- SLIDE 13: Recursos y Cierre -->
-    <div id="slide-13-closing" class="step" data-x="26500" data-y="-300" data-z="0" data-rotate-x="0" data-scale="2">
+    <div id="slide-13-closing" class="step" data-x="27500" data-y="-300" data-z="0" data-rotate-x="0" data-scale="2">
       <h1>Recursos</h1>
       <div class="resources">
         <ul>
@@ -561,7 +588,7 @@ setTimeout(() => {
     </div>
 
     <!-- Overview -->
-    <div id="overview" class="step" data-x="15000" data-y="0" data-z="4000" data-rotate-x="0" data-scale="8">
+    <div id="overview" class="step" data-x="16000" data-y="0" data-z="4000" data-rotate-x="0" data-scale="8">
       <p>Overview - Presiona ESC para ver</p>
     </div>
 
