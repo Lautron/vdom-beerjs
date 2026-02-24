@@ -410,7 +410,8 @@ for(let i = 0; i &lt; 1000; i++) {
       <h1> Paso 3: Reconciliación - CASO 1</h1>
       <p class="highlight-text case-1">Tags diferentes → Reemplazar todo</p>
       <div class="code-content">
-        <pre><code class="language-typescript">export function patch(oldElem: VirtElem, newElem: VirtElem) {
+        <div class="patch-case1-layout">
+          <pre><code class="language-typescript">export function patch(oldElem: VirtElem, newElem: VirtElem) {
   const domElem = (newElem.domElem = oldElem.domElem);
   if (!domElem) return;
 
@@ -422,6 +423,45 @@ for(let i = 0; i &lt; 1000; i++) {
   }
   // ...continúa en siguiente slide
 }</code></pre>
+
+          <div class="patch-case1-explainer" aria-hidden="true">
+            <div class="patch-case1-steps">
+              <div class="patch-case1-step step-1"><span class="step-number">1</span><span class="step-label">Comparar tags</span></div>
+              <div class="patch-case1-step step-2"><span class="step-number">2</span><span class="step-label">mount(newElem)</span></div>
+              <div class="patch-case1-step step-3"><span class="step-number">3</span><span class="step-label">unmount(oldElem)</span></div>
+            </div>
+
+            <div class="patch-case1-scene">
+              <div class="patch-case1-lane compare-lane">
+                <p class="lane-title">Comparacion de tags</p>
+                <div class="tag-compare-grid">
+                  <div class="tag-card old-tag">
+                    <span class="tag-label">oldElem.tag</span>
+                    <span class="tag-chip">span</span>
+                  </div>
+                  <div class="tag-card new-tag">
+                    <span class="tag-label">newElem.tag</span>
+                    <span class="tag-chip">h1</span>
+                  </div>
+                </div>
+                <div class="mismatch-chip">Tag mismatch detected</div>
+              </div>
+
+              <div class="patch-case1-lane apply-lane">
+                <p class="lane-title">Aplicar reemplazo</p>
+                <div class="replace-stage">
+                  <div class="replace-node old-node">&lt;span&gt;Hola&lt;/span&gt;</div>
+                  <div class="replace-arrow">⇢</div>
+                  <div class="replace-node new-node">&lt;h1&gt;Hola&lt;/h1&gt;</div>
+                </div>
+                <div class="replace-actions">
+                  <span class="action-pill mount-pill">mount(newElem, parent)</span>
+                  <span class="action-pill unmount-pill">unmount(oldElem)</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
       </div>
       <div class="notes">
         - Si el tag cambió, no tiene sentido comparar - directamente reemplazamos
