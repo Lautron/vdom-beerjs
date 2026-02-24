@@ -275,8 +275,16 @@ for(let i = 0; i &lt; 1000; i++) {
   tag: 'div',
   props: {},
   children: [
-    { tag: 'h1', ... },
-    { tag: 'p', ... }
+   {
+     tag: 'h1',
+     props: {},
+     children: 'Hola'
+   },
+   {
+     tag: 'p',
+     props: {},
+     children: 'Mundo'
+   }
   ]
 }</code></pre>
           </div>
@@ -387,7 +395,7 @@ export function h(
       <div class="code-content">
         <pre><code class="language-typescript">export function patch(oldElem: VirtElem, newElem: VirtElem) {
   // ...código del CASO 1...
-  
+
   // CASO 2: Nuevo children es texto
   if (typeof newElem.children === 'string') {
     domElem.textContent = newElem.children;
@@ -408,7 +416,7 @@ export function h(
       <div class="code-content">
         <pre><code class="language-typescript">export function patch(oldElem: VirtElem, newElem: VirtElem) {
   // ...código de casos anteriores...
-  
+
   // CASO 3: Arrays de children → comparar recursivamente
   const oldChildren = oldElem.children as VirtElem[];
   const newChildren = newElem.children as VirtElem[];
