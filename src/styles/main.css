@@ -8,10 +8,10 @@
   --warning: #d29922;
   --code-bg: #0d1117;
   --slide-bg: transparent;
-  
+
   --font-display: 'JetBrains Mono', monospace;
   --font-body: 'Work Sans', sans-serif;
-  
+
   --transition-duration: 800ms;
 }
 
@@ -434,6 +434,10 @@ body {
   gap: 2rem;
 }
 
+.spacer {
+  height: 3rem;
+}
+
 .highlight-text {
   font-size: 2rem;
   color: var(--accent);
@@ -479,7 +483,7 @@ body {
 }
 
 .concept .example {
-  font-size: 1rem;
+  font-size: 1.5rem;
   color: var(--text);
   opacity: 0.7;
   font-style: italic;
@@ -981,15 +985,15 @@ pre code.hljs {
     height: 800px;
     padding: 32px 44px;
   }
-  
+
   .step h1 {
     font-size: 2.5rem;
   }
-  
+
   .step h2 {
     font-size: 1.5rem;
   }
-  
+
   .step p,
   .step li {
     font-size: 1.4rem;
