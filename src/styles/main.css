@@ -2560,7 +2560,7 @@ body {
 .demo-container {
   display: flex;
   gap: 2rem;
-  height: 700px;
+  height: 850px;
   margin-top: 1rem;
 }
 
@@ -2575,18 +2575,18 @@ body {
   background: var(--code-bg);
   border-radius: 8px;
   padding: 1.5rem;
-  font-size: 1.4rem;
+  font-size: 1.8rem;
   overflow: auto;
 }
 
 .demo-controls {
   display: flex;
-  gap: 1rem;
+  gap: 1.5rem;
   align-items: center;
-  padding: 1rem;
+  padding: 0.75rem 1rem;
   background: rgba(255, 255, 255, 0.05);
   border-radius: 8px;
-  margin-top: 1rem;
+  margin-top: 0.75rem;
 }
 
 .btn {
@@ -2613,7 +2613,7 @@ body {
   display: flex;
   align-items: center;
   gap: 0.5rem;
-  font-size: 0.9rem;
+  font-size: 1rem;
 }
 
 .toggle-container label {
@@ -2630,20 +2630,22 @@ body {
 }
 
 #demo-app {
-  flex: 1;
+  flex: 0 0 auto;
+  min-height: 180px;
   background: var(--code-bg);
   border-radius: 8px;
   padding: 1.5rem;
 }
 
 #demo-inspector {
-  height: 150px;
+  flex: 1;
+  min-height: 400px;
   background: rgba(0, 0, 0, 0.3);
   border-radius: 8px;
   margin-top: 1rem;
   padding: 1rem;
   font-family: var(--font-display);
-  font-size: 0.85rem;
+  font-size: 1.4rem;
   overflow: auto;
 }
 
@@ -2657,6 +2659,7 @@ body {
 .demo-result .container p {
   color: var(--text);
   margin: 0.5rem 0;
+  font-size: 2.2rem;
 }
 
 .demo-result .container span {
@@ -2665,6 +2668,7 @@ body {
   background: rgba(87, 165, 255, 0.2);
   border-radius: 4px;
   display: inline-block;
+  font-size: 2rem;
 }
 
 .demo-result .changed {
@@ -2675,6 +2679,25 @@ body {
 .demo-result .removed {
   border-color: var(--accent);
   background: rgba(247, 127, 100, 0.1);
+}
+
+#demo-metrics {
+  padding: 0.75rem 1rem;
+  background: rgba(0, 0, 0, 0.3);
+  border-radius: 8px;
+  margin-bottom: 0.75rem;
+  font-family: var(--font-display);
+  font-size: 1rem;
+  text-align: center;
+}
+
+.btn:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.btn:disabled:hover {
+  background: var(--primary);
 }
 
 /* Benchmark Table */

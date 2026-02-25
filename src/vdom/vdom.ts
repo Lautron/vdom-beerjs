@@ -3,6 +3,30 @@ export interface VirtElem {
     props: Record<string, any>
     children: string | VirtElem[]
     domElem?: Element
+    id?: string
+}
+
+let _onMount: ((tag: string, index: number) => void) | null = null;
+let _onPatch: ((tag: string, index: number, action: string) => void) | null = null;
+let _onUnmount: ((tag: string, index: number) => void) | null = null;
+let _nodeIndex = 0;
+
+export function setVDOMCallbacks(
+    onMount: (tag: string, index: number) => void,
+    onPatch: (tag: string, index: number, action: string) => void,
+    onUnmount: (tag: string, index: number) => void
+): void {
+    _onMount = onMount;
+    _onPatch = onPatch;
+    _onUnmount = onUnmount;
+}
+
+export function resetNodeIndex(): void {
+    _nodeIndex = 0;
+}
+
+export function getNextNodeIndex(): number {
+    return _nodeIndex++;
 }
 
 export function h(tag: string, props: Record<string, any>, children: string | VirtElem[]): VirtElem {
@@ -17,6 +41,8 @@ export function mount(virtElem: VirtElem, container: Element): void {
     const elem = document.createElement(virtElem.tag);
     virtElem.domElem = elem;
     
+    const index = getNextNodeIndex();
+    
     Object.entries(virtElem.props).forEach(([key, value]) => {
         elem.setAttribute(key, value);
     });
@@ -30,11 +56,20 @@ export function mount(virtElem: VirtElem, container: Element): void {
     }
 
     container.appendChild(elem)
+    
+    if (_onMount) {
+        _onMount(virtElem.tag, index);
+    }
 }
 
 export function unmount(virtElem: VirtElem): void {
     if (virtElem.domElem && virtElem.domElem.parentNode) {
+        const index = getNextNodeIndex();
         virtElem.domElem.parentNode.removeChild(virtElem.domElem);
+        
+        if (_onUnmount) {
+            _onUnmount(virtElem.tag, index);
+        }
     }
 }
 
@@ -44,13 +79,25 @@ export function patch(oldElem: VirtElem, newElem: VirtElem): void {
         return
     }
     if (oldElem.tag !== newElem.tag) {
+        const index = getNextNodeIndex();
         mount(newElem, domElem.parentNode as Element)
         unmount(oldElem)
+        
+        if (_onPatch) {
+            _onPatch(newElem.tag, index, 'replaced');
+        }
         return
     }
     
     if (typeof newElem.children === 'string') {
-        domElem.textContent = newElem.children
+        if (oldElem.children !== newElem.children) {
+            const index = getNextNodeIndex();
+            domElem.textContent = newElem.children
+            
+            if (_onPatch) {
+                _onPatch(newElem.tag, index, 'text');
+            }
+        }
         return
     }
     else {
