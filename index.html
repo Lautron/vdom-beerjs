@@ -473,7 +473,8 @@ for(let i = 0; i &lt; 1000; i++) {
       <h1> Paso 3: Reconciliación - CASO 2</h1>
       <p class="highlight-text case-2">Nuevo children es texto → Actualizar textContent</p>
       <div class="code-content">
-        <pre><code class="language-typescript">export function patch(oldElem: VirtElem, newElem: VirtElem) {
+        <div class="patch-case2-layout">
+          <pre><code class="language-typescript">export function patch(oldElem: VirtElem, newElem: VirtElem) {
   // ...código del CASO 1...
 
   // CASO 2: Nuevo children es texto
@@ -483,6 +484,51 @@ for(let i = 0; i &lt; 1000; i++) {
   }
   // ...continúa en siguiente slide
 }</code></pre>
+
+          <div class="patch-case2-explainer" aria-hidden="true">
+            <div class="patch-case2-steps">
+              <div class="patch-case2-step step-1"><span class="step-number">1</span><span class="step-label">Detectar string</span></div>
+              <div class="patch-case2-step step-2"><span class="step-number">2</span><span class="step-label">Actualizar textContent</span></div>
+              <div class="patch-case2-step step-3"><span class="step-number">3</span><span class="step-label">return</span></div>
+            </div>
+
+            <div class="patch-case2-scene">
+              <div class="patch-case2-lane compare-lane">
+                <p class="lane-title">Comparacion de children</p>
+                <div class="text-compare-grid">
+                  <div class="text-card old-text">
+                    <span class="text-label">oldElem.children</span>
+                    <span class="text-chip">"Hola"</span>
+                  </div>
+                  <div class="text-card new-text">
+                    <span class="text-label">newElem.children</span>
+                    <span class="text-chip">"Hola VDOM"</span>
+                  </div>
+                </div>
+                <div class="text-mode-chip">typeof newElem.children === 'string'</div>
+              </div>
+
+              <div class="patch-case2-lane apply-lane">
+                <p class="lane-title">Mutacion del mismo nodo</p>
+                <div class="text-update-stage">
+                  <div class="dom-shell">
+                    <span class="dom-label">Antes</span>
+                    <span class="dom-text before">textContent: "Hola"</span>
+                  </div>
+                  <div class="text-arrow">⇢</div>
+                  <div class="dom-shell">
+                    <span class="dom-label">Despues</span>
+                    <span class="dom-text after">textContent: "Hola VDOM"</span>
+                  </div>
+                </div>
+                <div class="text-actions">
+                  <span class="action-pill update-pill">domElem.textContent = newElem.children</span>
+                  <span class="action-pill return-pill">return</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
       </div>
       <div class="notes">
         - Si es texto simple, solo actualizamos el contenido
