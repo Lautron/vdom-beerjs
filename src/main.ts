@@ -1,6 +1,7 @@
 import 'impress.js/js/impress.js';
 import 'highlight.js/styles/github-dark.css';
 import { initDemoOnSlide } from './vdom/demo';
+import { initBenchmarkOnSlide } from './vdom/benchmark';
 
 declare global {
   interface Window {
@@ -41,6 +42,8 @@ document.addEventListener('DOMContentLoaded', () => {
         
         observer.observe(demoSlide);
     }
+
+    initBenchmarkOnSlide();
     
     console.log('Presentacion impresjs iniciada');
     console.log('Navegacion: Flechas / Space / ESC para overview');

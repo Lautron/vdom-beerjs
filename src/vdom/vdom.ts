@@ -21,6 +21,12 @@ export function setVDOMCallbacks(
     _onUnmount = onUnmount;
 }
 
+export function resetVDOMCallbacks(): void {
+    _onMount = null;
+    _onPatch = null;
+    _onUnmount = null;
+}
+
 export function resetNodeIndex(): void {
     _nodeIndex = 0;
 }

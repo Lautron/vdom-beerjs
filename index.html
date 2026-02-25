@@ -669,57 +669,119 @@ setTimeout(() => {
 
     <!-- SLIDE 10: Benchmarks -->
     <div id="slide-10-benchmarks" class="step" data-x="19500" data-y="-400" data-z="0" data-rotate-x="15" data-scale="1">
-      <h1>Rendimiento: VDOM vs DOM directo</h1>
-      <div class="benchmark-content">
-        <table class="benchmark-table">
+      <h1>Benchmark en vivo: VDOM vs DOM</h1>
+      <div class="benchmark-content benchmark-live-content">
+        <div class="benchmark-controls">
+          <button id="benchmark-run" class="btn btn-primary">Correr benchmark</button>
+          <button id="benchmark-reset" class="btn btn-secondary">Resetear stats</button>
+          <div id="benchmark-summary" class="benchmark-summary">Runs: 0</div>
+        </div>
+
+        <div class="benchmark-stage-grid">
+          <section class="benchmark-stage-panel">
+            <h3>DOM directo</h3>
+            <p id="benchmark-dom-live" class="benchmark-live-label">Esperando ejecución...</p>
+            <div id="benchmark-dom-stage" class="benchmark-stage"></div>
+          </section>
+          <section class="benchmark-stage-panel">
+            <h3>VDOM</h3>
+            <p id="benchmark-vdom-live" class="benchmark-live-label">Esperando ejecución...</p>
+            <div id="benchmark-vdom-stage" class="benchmark-stage"></div>
+          </section>
+        </div>
+
+        <table class="benchmark-table benchmark-live-table">
           <thead>
             <tr>
               <th>Operación</th>
-              <th>DOM Directo</th>
-              <th>Con VDOM</th>
-              <th>Mejora</th>
+              <th>DOM (último)</th>
+              <th>VDOM (último)</th>
+              <th>DOM (prom)</th>
+              <th>VDOM (prom)</th>
+              <th>Mejora prom</th>
             </tr>
           </thead>
           <tbody>
             <tr>
-              <td>1000 updates</td>
-              <td>850ms</td>
-              <td>12ms</td>
-              <td class="highlight">70x</td>
+              <td>Crear 80000 nodos</td>
+              <td id="bench-create-dom-latest">-</td>
+              <td id="bench-create-vdom-latest">-</td>
+              <td id="bench-create-dom-avg">-</td>
+              <td id="bench-create-vdom-avg">-</td>
+              <td id="bench-create-ratio" class="highlight">-</td>
             </tr>
             <tr>
-              <td>Lista de 500 items</td>
-              <td>1.2s</td>
-              <td>45ms</td>
-              <td class="highlight">26x</td>
+              <td>Actualizar 80000 textos (todos)</td>
+              <td id="bench-update-dom-latest">-</td>
+              <td id="bench-update-vdom-latest">-</td>
+              <td id="bench-update-dom-avg">-</td>
+              <td id="bench-update-vdom-avg">-</td>
+              <td id="bench-update-ratio" class="highlight">-</td>
             </tr>
             <tr>
-              <td>Cambio de 1 atributo</td>
-              <td>15ms</td>
-              <td>0.1ms</td>
-              <td class="highlight">150x</td>
+              <td>50 cambios parciales (5000 c/u)</td>
+              <td id="bench-partial-dom-latest">-</td>
+              <td id="bench-partial-vdom-latest">-</td>
+              <td id="bench-partial-dom-avg">-</td>
+              <td id="bench-partial-vdom-avg">-</td>
+              <td id="bench-partial-ratio" class="highlight">-</td>
+            </tr>
+            <tr>
+              <td>Append 40000 nodos</td>
+              <td id="bench-append-dom-latest">-</td>
+              <td id="bench-append-vdom-latest">-</td>
+              <td id="bench-append-dom-avg">-</td>
+              <td id="bench-append-vdom-avg">-</td>
+              <td id="bench-append-ratio" class="highlight">-</td>
+            </tr>
+            <tr>
+              <td>Eliminar 30000 nodos</td>
+              <td id="bench-remove-dom-latest">-</td>
+              <td id="bench-remove-vdom-latest">-</td>
+              <td id="bench-remove-dom-avg">-</td>
+              <td id="bench-remove-vdom-avg">-</td>
+              <td id="bench-remove-ratio" class="highlight">-</td>
+            </tr>
+            <tr>
+              <td>Reordenar 10000 nodos (reverse)</td>
+              <td id="bench-reorder-dom-latest">-</td>
+              <td id="bench-reorder-vdom-latest">-</td>
+              <td id="bench-reorder-dom-avg">-</td>
+              <td id="bench-reorder-vdom-avg">-</td>
+              <td id="bench-reorder-ratio" class="highlight">-</td>
             </tr>
           </tbody>
         </table>
-        <p class="disclaimer">"Números ilustrativos - dependen del caso de uso"</p>
-        <div class="when-matters">
+      </div>
+      <div class="notes">
+        - Benchmark real en vivo, sin números hardcodeados
+        - Mostrar el estado final en ambos paneles
+      </div>
+    </div>
+
+    <!-- SLIDE 10b: Cuándo importa -->
+    <div id="slide-10b-when" class="step" data-x="20500" data-y="150" data-z="0" data-rotate-x="8" data-scale="1">
+      <h1>Cuándo importa el VDOM</h1>
+      <div class="when-matters when-matters-split">
+        <section class="when-block">
           <h3>Cuándo más importa</h3>
           <ul>
             <li>Listas grandes que cambian frecuentemente</li>
             <li>Updates rápidos (cada 16ms)</li>
             <li>Aplicaciones complejas con mucho estado</li>
           </ul>
+        </section>
+        <section class="when-block">
           <h3>Cuándo no importa</h3>
           <ul>
             <li>Páginas estáticas</li>
             <li>Formularios simples</li>
             <li>Landing pages</li>
           </ul>
-        </div>
+        </section>
       </div>
       <div class="notes">
-        - [Gráfico de barras comparativo animado]
-        - [Barras creciendo progresivamente]
+        - Separado del benchmark para no mezclar conceptos
       </div>
     </div>
 
