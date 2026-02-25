@@ -787,62 +787,38 @@ setTimeout(() => {
 
     <!-- SLIDE 11: Tu VDOM vs React -->
     <div id="slide-11-comparison" class="step" data-x="21500" data-y="200" data-z="0" data-rotate-x="-5" data-scale="1">
-      <h1>Lo que React tiene de más</h1>
-      <div class="comparison-content">
-        <table class="comparison-table">
-          <thead>
-            <tr>
-              <th>Feature</th>
-              <th>Tu Implementación</th>
-              <th>React</th>
-            </tr>
-          </thead>
-          <tbody>
-            <tr>
-              <td>Keys para listas</td>
-              <td class="no">✗</td>
-              <td class="yes">✓</td>
-            </tr>
-            <tr>
-              <td>Fragments (&lt;&gt;...&lt;/&gt;)</td>
-              <td class="no">✗</td>
-              <td class="yes">✓</td>
-            </tr>
-            <tr>
-              <td>Event delegation</td>
-              <td class="no">✗</td>
-              <td class="yes">✓</td>
-            </tr>
-            <tr>
-              <td>Fiber (concurrencia)</td>
-              <td class="no">✗</td>
-              <td class="yes">✓</td>
-            </tr>
-            <tr>
-              <td>Batch updates</td>
-              <td class="no">✗</td>
-              <td class="yes">✓</td>
-            </tr>
-            <tr>
-              <td>DevTools</td>
-              <td class="no">✗</td>
-              <td class="yes">✓</td>
-            </tr>
-          </tbody>
-        </table>
-        <p class="message">"Entendimos el 20% que da el 80% del valor"</p>
-        <p class="message">"No necesitamos implementarlo todo para comprenderlo"</p>
-        <div class="vue-info">
-          <h3>¿Y Vue?</h3>
-          <ul>
-            <li>Vue 2: VDOM clásico (similar a tu implementación)</li>
-            <li>Vue 3: VDOM + Compiler + Signals</li>
-            <li>Futuro: Menos VDOM, más compile-time optimization</li>
-          </ul>
+      <h1>Optimizaciones del Virtual DOM</h1>
+      <div class="optimizations-content">
+        <div class="concept">
+          <h3>Keys en listas</h3>
+          <p>Identificadores únicos que permiten reutilizar elementos del DOM existentes en lugar de recrearlos.</p>
+          <p class="test-case">Mejora "Reordenar nodos" y "Updates parciales"</p>
         </div>
-      </div>
-      <div class="notes">
-        - [Tabla apareciendo fila por fila]
+        <div class="concept">
+          <h3>Event Delegation</h3>
+          <p>Un solo listener en el contenedor padre maneja eventos de todos los elementos hijos.</p>
+          <p class="test-case">Reduce tiempo en "Crear nodos" y "Append nodos"</p>
+        </div>
+        <div class="concept">
+          <h3>Batch Updates</h3>
+          <p>Agrupa múltiples cambios de estado en una sola pasada de reconciliación.</p>
+          <p class="test-case">Optimiza "Cambios parciales" y "Actualizar textos"</p>
+        </div>
+        <div class="concept">
+          <h3>Memoization</h3>
+          <p>Evita re-renderizar componentes cuando sus props y estado no han cambiado.</p>
+          <p class="test-case">Beneficia "Actualizar textos" y "Cambios parciales"</p>
+        </div>
+        <div class="concept">
+          <h3>Diff por componentes</h3>
+          <p>Compara solo los subárboles de componentes que reportaron cambios.</p>
+          <p class="test-case">Mejora performance en todos los test cases</p>
+        </div>
+        <div class="concept">
+          <h3>Modo concurrente</h3>
+          <p>Interrumpe renderizados largos para priorizar tareas más importantes.</p>
+          <p class="test-case">Beneficia "Cambios parciales" y mantiene UI responsiva</p>
+        </div>
       </div>
     </div>
 
