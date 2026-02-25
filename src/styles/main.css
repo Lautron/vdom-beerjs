@@ -2895,7 +2895,42 @@ body {
 }
 
 .when-block li {
-  font-size: 1.3rem;
+  font-size: 1.7rem;
+}
+
+.when-block li p {
+  margin: 0;
+  padding-left: 0.8rem;
+}
+
+.when-block .detail {
+  font-size: 1.6rem;
+  color: rgba(201, 209, 217, 0.75);
+  margin-top: 0.2rem;
+}
+
+.when-block .example {
+  font-size: 1.6rem;
+  color: var(--primary);
+  font-style: italic;
+}
+
+.when-block .metric {
+  font-size: 1.6rem;
+  color: var(--success);
+  font-family: var(--font-display);
+  margin-top: 0.15rem;
+}
+
+.when-block .problem {
+  font-size: 1.6rem;
+  color: var(--accent);
+}
+
+.when-block .alt {
+  font-size: 1.7rem;
+  color: var(--secondary);
+  margin-top: 0.15rem;
 }
 
 .when-matters > div {

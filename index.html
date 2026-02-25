@@ -762,29 +762,58 @@ setTimeout(() => {
     <!-- SLIDE 10b: Cuándo importa -->
     <div id="slide-10b-when" class="step" data-x="20500" data-y="150" data-z="0" data-rotate-x="8" data-scale="1">
       <h1>Cuándo usar (y no usar) VDOM</h1>
-      <div class="when-matters when-matters-split">
+      <div class="when-matters">
         <section class="when-block">
           <h3>Cuándo más importa</h3>
           <ul>
-            <li>Listas grandes que cambian frecuentemente</li>
-            <li>Updates rápidos (cada 16ms)</li>
-            <li>Aplicaciones complejas con mucho estado</li>
+            <li>
+              <strong>Listas grandes que cambian frecuentemente</strong>
+              <p class="detail">El diff evita comparaciones O(n²) del DOM real</p>
+              <p class="example">Feed de Twitter, tabla de trading, chat en tiempo real</p>
+              <p class="metric">Con 1000 items: hasta 10-50x más rápido en updates parciales</p>
+            </li>
+            <li>
+              <strong>Updates rápidos (cada 16ms = 60fps)</strong>
+              <p class="detail">Batch updates agrupan cambios en un solo reflow</p>
+              <p class="example">Gráficos animados, drag & drop, juegos web</p>
+              <p class="metric">Sin VDOM: 60 reflows/segundo | Con VDOM: 1 reflow optimizado</p>
+            </li>
+            <li>
+              <strong>Aplicaciones complejas con mucho estado</strong>
+              <p class="detail">La inmutabilidad del VDOM simplifica el tracking de cambios</p>
+              <p class="example">Dashboards administrativos, editores WYSIWYG, IDEs web</p>
+            </li>
           </ul>
         </section>
         <section class="when-block">
           <h3>Cuándo es overkill</h3>
           <ul>
-            <li>Apps pequeñas (usan más memoria del necesario)</li>
-            <li>Landing pages (carga extra innecesaria)</li>
-            <li>Apps con updates poco frecuentes</li>
+            <li>
+              <strong>Apps pequeñas</strong>
+              <p class="problem">30KB+ de runtime solo para VDOM</p>
+              <p class="alt">Alternativa: Vanilla JS o petite-vue (2KB)</p>
+              <p class="example">Todo list simple, calculadora</p>
+            </li>
+            <li>
+              <strong>Landing pages</strong>
+              <p class="problem">Hydration innecesaria, TTI aumentado</p>
+              <p class="alt">Alternativa: HTML estático + Alpine.js</p>
+              <p class="example">Páginas de marketing, portfolios</p>
+            </li>
+            <li>
+              <strong>Apps con updates poco frecuentes</strong>
+              <p class="problem">El overhead del diff no se amortiza</p>
+              <p class="alt">Alternativa: jQuery moderno o vanilla con delegación manual</p>
+              <p class="example">Blogs, documentación, e-commerce simple</p>
+            </li>
           </ul>
         </section>
       </div>
       <div class="alternatives">
         <h3>Alternativas modernas</h3>
         <ul>
-          <li><strong>Svelte:</strong> Compila a código vanilla, sin runtime</li>
-          <li><strong>SolidJS:</strong> Signals + VDOM selectivo</li>
+          <li><strong>Svelte:</strong> Compila a código vanilla, sin runtime de VDOM</li>
+          <li><strong>SolidJS:</strong> Signals + re-renders selectivos sin diff completo</li>
           <li><strong>Vue 3:</strong> Compiler optimiza antes del runtime</li>
         </ul>
       </div>
