@@ -631,7 +631,7 @@ for(let i = 0; i &lt; 1000; i++) {
 
     <!-- SLIDE 9: Demo en Vivo -->
     <div id="slide-09-demo" class="step" data-x="17500" data-y="300" data-z="0" data-rotate-x="-20" data-scale="1">
-      <h1>Demo en vivo</h1>
+      <h1>Demo</h1>
       <div class="demo-container">
         <div class="demo-code">
           <textarea id="demo-editor" class="code-editor" spellcheck="false">const v1 = h('div', { class: 'container' }, [
@@ -669,7 +669,7 @@ setTimeout(() => {
 
     <!-- SLIDE 10: Benchmarks -->
     <div id="slide-10-benchmarks" class="step" data-x="19500" data-y="-400" data-z="0" data-rotate-x="15" data-scale="1">
-      <h1>Benchmark en vivo: VDOM vs DOM</h1>
+      <h1>Benchmark: VDOM vs DOM</h1>
       <div class="benchmark-content benchmark-live-content">
         <div class="benchmark-controls">
           <button id="benchmark-run" class="btn btn-primary">Correr benchmark</button>
@@ -873,9 +873,14 @@ setTimeout(() => {
       <div class="tldr">
         <h2>TL;DR</h2>
         <ul>
-          <li>VDOM = Representación en memoria del DOM</li>
-          <li>Reconciliación = Comparar y actualizar eficientemente</li>
-          <li>Entenderlo te hace mejor desarrollador, aunque no lo implementes</li>
+          <li>El DOM es lento porque cada cambio causa reflows y repaints</li>
+          <li>Virtual DOM = representación en memoria del DOM usando objetos JS puros</li>
+          <li>La magia está en el algoritmo de reconciliación que compara y actualiza solo lo necesario</li>
+          <li>Construimos un VDOM básico en vivo con TypeScript: función h(), mount() y patch()</li>
+          <li>Benchmarks comparando nuestra implementación simple vs DOM directo</li>
+          <li>VDOM brilla en apps complejas con updates frecuentes, pero es overkill para apps simples</li>
+          <li>Frameworks modernos agregan optimizaciones como keys, event delegation, batch updates y memoization</li>
+          <li>Entender cómo funciona internamente te hace mejor desarrollador, incluso si nunca lo implementás manualmente</li>
         </ul>
       </div>
     </div>
