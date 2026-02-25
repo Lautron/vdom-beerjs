@@ -542,16 +542,13 @@ for(let i = 0; i &lt; 1000; i++) {
       <div class="code-content">
         <pre><code class="language-typescript">export function patch(oldElem: VirtElem, newElem: VirtElem) {
   // ...código de casos anteriores...
-
   // CASO 3: Arrays de children → comparar recursivamente
   const oldChildren = oldElem.children as VirtElem[];
   const newChildren = newElem.children as VirtElem[];
   const minLength = Math.min(oldChildren.length, newChildren.length);
-
   for (let i = 0; i &lt; minLength; i++) {
     patch(oldChildren[i], newChildren[i]);
   }
-
   if (oldChildren.length > newChildren.length) {
     oldChildren.slice(minLength).forEach(unmount);
   }
@@ -561,8 +558,74 @@ for(let i = 0; i &lt; 1000; i++) {
 }</code></pre>
       </div>
       <div class="notes">
-        - Comparamos cada hijo recursivamente
-        - Solo tocamos lo que cambió
+        - Ver slide siguiente para explicacion visual
+      </div>
+    </div>
+
+    <!-- SLIDE 8d: patch() - CASO 3 visual walkthrough -->
+    <div id="slide-08d-patch-case3-flow" class="step" data-x="17000" data-y="-120" data-z="-220" data-rotate-x="0" data-scale="1.15">
+      <h1>Paso 3: CASO 3 - Visual claro</h1>
+      <p class="highlight-text case-3">Escenario ejemplo: newChildren &gt; oldChildren (agregar extras)</p>
+      <div class="case3-focus-explainer" aria-hidden="true">
+        <div class="case3-focus-input">
+          <p class="input-title">Ejemplo usado (input del patch)</p>
+          <div class="input-grid">
+            <div class="input-box old-input">
+              <span class="input-label">oldChildren</span>
+              <span class="input-value">[div, span, p]</span>
+            </div>
+            <div class="input-box new-input">
+              <span class="input-label">newChildren</span>
+              <span class="input-value">[div, span, h1, small]</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="case3-focus-steps">
+          <div class="case3-focus-step step-1"><span class="step-number">1</span><span class="step-label">minLength + loop</span></div>
+          <div class="case3-focus-step step-2"><span class="step-number">2</span><span class="step-label">patch(i)</span></div>
+          <div class="case3-focus-step step-3"><span class="step-number">3</span><span class="step-label">mount extras</span></div>
+        </div>
+
+        <div class="case3-focus-storyboard">
+          <section class="focus-panel panel-loop">
+            <h3>1) Calcular y recorrer</h3>
+            <div class="focus-math">minLength = min(3, 4) = 3</div>
+            <div class="focus-cursor-row">
+              <span class="focus-cursor c0">i = 0</span>
+              <span class="focus-cursor c1">i = 1</span>
+              <span class="focus-cursor c2">i = 2</span>
+            </div>
+            <p class="focus-code-ref">for (i &lt; minLength)</p>
+          </section>
+
+          <section class="focus-panel panel-patch">
+            <h3>2) Patch por indice</h3>
+            <div class="focus-results">
+              <span class="focus-result">patch(0): div</span>
+              <span class="focus-result">patch(1): span</span>
+              <span class="focus-result diff">patch(2): p → h1</span>
+            </div>
+            <p class="focus-code-ref">patch(oldChildren[i], newChildren[i])</p>
+          </section>
+
+          <section class="focus-panel panel-mount">
+            <h3>3) Agregar hijos nuevos</h3>
+            <div class="focus-extra-row">
+              <span class="focus-extra old">oldChildren: 3</span>
+              <span class="focus-extra new">newChildren: 4</span>
+            </div>
+            <div class="focus-mount-chip">mount(newChildren[3], domElem)</div>
+            <div class="focus-new-node">+ &lt;small&gt;extra&lt;/small&gt;</div>
+            <p class="focus-code-ref">newChildren.slice(min)<br>.forEach(mount)</p>
+          </section>
+        </div>
+
+        <p class="case3-focus-alt-branch">Si oldChildren &gt; newChildren, entonces usamos oldChildren.slice(min).forEach(unmount).</p>
+      </div>
+      <div class="notes">
+        - Slide dedicada para explicar CASO 3 con menos ruido visual
+        - Mostrar un solo escenario activo para mejorar claridad
       </div>
     </div>
 
