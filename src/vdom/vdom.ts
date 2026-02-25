@@ -80,7 +80,15 @@ export function patch(oldElem: VirtElem, newElem: VirtElem): void {
     }
     if (oldElem.tag !== newElem.tag) {
         const index = getNextNodeIndex();
-        mount(newElem, domElem.parentNode as Element)
+        const parent = domElem.parentNode as Element | null
+        if (!parent) {
+            return
+        }
+        const nextSibling = domElem.nextSibling
+        mount(newElem, parent)
+        if (newElem.domElem) {
+            parent.insertBefore(newElem.domElem, nextSibling)
+        }
         unmount(oldElem)
         
         if (_onPatch) {

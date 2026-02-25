@@ -1,5 +1,21 @@
 import { h, mount, patch, setVDOMCallbacks, resetNodeIndex } from './vdom';
 
+const DEFAULT_CODE = `const v1 = h('div', { class: 'container' }, [
+  h('span', {}, 'Hola'),
+  h('span', {}, 'Mundo')
+]);
+
+const v2 = h('div', { class: 'container' }, [
+  h('h1', {}, '¡Cambiado!'),
+  h('p', {}, 'Esto es VDOM')
+]);
+
+mount(v1, app);
+
+setTimeout(() => {
+  patch(v1, v2);
+}, 3000);`;
+
 let demoContainer: HTMLElement | null = null;
 let inspector: HTMLElement | null = null;
 let timeoutId: number | null = null;
@@ -82,11 +98,15 @@ function resetMetrics(): void {
     updateMetricsDisplay();
 }
 
-function runDemo(timeout: number, useVDOM: boolean): void {
+let pendingTimeouts: number[] = [];
+
+function runUserCode(): void {
     if (timeoutId) {
         clearTimeout(timeoutId);
         timeoutId = null;
     }
+    pendingTimeouts.forEach(id => clearTimeout(id));
+    pendingTimeouts = [];
     
     if (!demoContainer) {
         initDemo();
@@ -96,146 +116,88 @@ function runDemo(timeout: number, useVDOM: boolean): void {
     
     demoContainer.innerHTML = '';
     logSeparator();
-    log(useVDOM ? '=== Modo VDOM ===' : '=== Modo DOM directo ===', '#a373f7');
+    log('=== Ejecutando código ===', '#a373f7');
     resetMetrics();
     resetNodeIndex();
     
     setVDOMCallbacks(onMount, onPatch, onUnmount);
     
-    const v1 = h('div', { class: 'container' }, [
-        h('span', {}, 'Hola'),
-        h('span', {}, 'Mundo')
-    ]);
+    const editorEl = document.getElementById('demo-editor') as HTMLTextAreaElement | null;
+    if (!editorEl) return;
     
-    const v2 = h('div', { class: 'container' }, [
-        h('h1', {}, '¡Cambiado!'),
-        h('p', {}, 'Esto es VDOM')
-    ]);
+    const source = editorEl.value;
     
-    if (useVDOM) {
-        log('Montando árbol VDOM...');
-        mount(v1, demoContainer);
-        
-        timeoutId = window.setTimeout(() => {
+    const customLog = (msg: string, color?: string): void => {
+        log(msg, color || '#c9d1d9');
+    };
+    
+    const wait = (ms: number): Promise<void> => {
+        return new Promise(resolve => {
+            const id = window.setTimeout(resolve, ms);
+            pendingTimeouts.push(id);
+        });
+    };
+    
+    const customSetTimeout = (fn: () => void, ms: number): void => {
+        const id = window.setTimeout(() => {
+            pendingTimeouts = pendingTimeouts.filter(t => t !== id);
             resetNodeIndex();
-            log('Ejecutando patch()...');
-            patch(v1, v2);
-            updateMetricsDisplay();
-            log('Patch completo.', '#a373f7');
-            timeoutId = null;
-        }, timeout);
-    } else {
-        log('Montando con DOM directo...');
-        const container = document.createElement('div');
-        container.className = 'container';
+            fn();
+        }, ms);
+        pendingTimeouts.push(id);
+    };
+    
+    try {
+        const fn = new Function(
+            'h', 'mount', 'patch', 'app', 'log', 'wait', 'setTimeout',
+            `"use strict";
+            ${source}`
+        );
         
-        const span1 = document.createElement('span');
-        span1.textContent = 'Hola';
+        fn(h, mount, patch, demoContainer, customLog, wait, customSetTimeout);
         
-        const span2 = document.createElement('span');
-        span2.textContent = 'Mundo';
-        
-        container.appendChild(span1);
-        container.appendChild(span2);
-        demoContainer.appendChild(container);
-        
-        log('DOM creado.', '#3fb950');
-        metrics.mounted = 2;
-        
-        timeoutId = window.setTimeout(() => {
-            log('Reemplazando todo el contenido...', '#f77f64');
-            container.innerHTML = '';
-            
-            const h1 = document.createElement('h1');
-            h1.textContent = '¡Cambiado!';
-            
-            const p = document.createElement('p');
-            p.textContent = 'Esto es VDOM';
-            
-            container.appendChild(h1);
-            container.appendChild(p);
-            
-            metrics.unmounted = 2;
-            metrics.mounted = 4;
-            updateMetricsDisplay();
-            log('DOM directo: Se reemplazo todo el contenido.', '#f77f64');
-            timeoutId = null;
-        }, timeout);
+    } catch (err) {
+        log(`Error: ${String(err)}`, '#f77f64');
     }
-}
-
-function updateCodeDisplay(timeout: number, useVDOM: boolean): void {
-    const codeEl = document.getElementById('demo-code');
-    if (!codeEl) return;
     
-    const vdomPart = useVDOM 
-        ? `patch(v1, v2);  // ← Solo cambia lo necesario`
-        : `// Sin VDOM: innerHTML = '' + recreate`;
+    const checkDone = (): void => {
+        if (pendingTimeouts.length === 0 && timeoutId === null) {
+            const btnRun = document.getElementById('btn-run') as HTMLButtonElement | null;
+            if (btnRun) {
+                btnRun.disabled = false;
+                btnRun.textContent = 'Ejecutar';
+            }
+            updateMetricsDisplay();
+            log('Ejecución completada.', '#a373f7');
+        } else {
+            setTimeout(checkDone, 100);
+        }
+    };
     
-    codeEl.textContent = `// Estado inicial
-const v1 = h('div', { class: 'container' }, [
-  h('span', {}, 'Hola'),
-  h('span', {}, 'Mundo')
-]);
-
-// Nuevo estado
-const v2 = h('div', { class: 'container' }, [
-  h('h1', {}, '¡Cambiado!'),
-  h('p', {}, 'Esto es VDOM')
-]);
-
-// Montar inicial
-mount(v1, document.getElementById('app'));
-
-// Simular update (${timeout}ms)
-setTimeout(() => {
-  ${vdomPart}
-}, ${timeout});`;
+    const btnRun = document.getElementById('btn-run') as HTMLButtonElement | null;
+    if (btnRun) {
+        btnRun.disabled = true;
+        btnRun.textContent = 'Ejecutando...';
+    }
+    
+    setTimeout(checkDone, 150);
 }
 
 function setupDemoControls(): void {
     const btnRun = document.getElementById('btn-run') as HTMLButtonElement | null;
-    const slider = document.getElementById('timeout-slider') as HTMLInputElement | null;
-    const sliderValue = document.getElementById('timeout-value');
-    const toggleVDOM = document.getElementById('toggle-vdom') as HTMLInputElement | null;
+    const btnReset = document.getElementById('btn-reset') as HTMLButtonElement | null;
+    const editor = document.getElementById('demo-editor') as HTMLTextAreaElement | null;
     
-    if (btnRun && slider && sliderValue && toggleVDOM) {
-        let timeout = 3000;
-        let useVDOM = true;
-        
-        const updateUI = (): void => {
-            sliderValue.textContent = timeout.toString();
-            updateCodeDisplay(timeout, useVDOM);
-        };
-        
-        slider.addEventListener('input', () => {
-            timeout = parseInt(slider.value);
-            updateUI();
-        });
-        
-        toggleVDOM.addEventListener('change', () => {
-            useVDOM = toggleVDOM.checked;
-            updateUI();
-        });
-        
+    if (btnRun) {
         btnRun.addEventListener('click', () => {
-            btnRun.disabled = true;
-            btnRun.textContent = 'Ejecutando...';
-            
-            runDemo(timeout, useVDOM);
-            
-            const checkDone = (): void => {
-                if (timeoutId === null) {
-                    btnRun.disabled = false;
-                    btnRun.textContent = 'Ejecutar';
-                } else {
-                    setTimeout(checkDone, 100);
-                }
-            };
-            setTimeout(checkDone, timeout + 100);
+            runUserCode();
         });
-        
-        updateUI();
+    }
+    
+    if (btnReset && editor) {
+        btnReset.addEventListener('click', () => {
+            editor.value = DEFAULT_CODE;
+        });
     }
 }
 

@@ -634,37 +634,24 @@ for(let i = 0; i &lt; 1000; i++) {
       <h1>Demo en vivo</h1>
       <div class="demo-container">
         <div class="demo-code">
-          <pre><code class="language-typescript" id="demo-code">
-const v1 = h('div', { class: 'container' }, [
+          <textarea id="demo-editor" class="code-editor" spellcheck="false">const v1 = h('div', { class: 'container' }, [
   h('span', {}, 'Hola'),
   h('span', {}, 'Mundo')
 ]);
 
-// Nuevo estado
 const v2 = h('div', { class: 'container' }, [
   h('h1', {}, '¡Cambiado!'),
   h('p', {}, 'Esto es VDOM')
 ]);
 
-// Montar inicial
-mount(v1, document.getElementById('app'));
+mount(v1, app);
 
-// Simular update
 setTimeout(() => {
-  patch(v1, v2);  // ← Solo cambia lo necesario
-}, 3000);</code></pre>
+  patch(v1, v2);
+}, 3000);</textarea>
           <div class="demo-controls">
             <button id="btn-run" class="btn btn-primary">Ejecutar</button>
-            <div class="slider-container">
-              <label for="timeout-slider">Tiempo: <span id="timeout-value">3000</span>ms</label>
-              <input type="range" id="timeout-slider" min="500" max="5000" step="500" value="3000">
-            </div>
-            <div class="toggle-container">
-              <label>
-                <input type="checkbox" id="toggle-vdom" checked>
-                <span>Usar VDOM</span>
-              </label>
-            </div>
+            <button id="btn-reset" class="btn btn-secondary">Reset</button>
           </div>
         </div>
         <div class="demo-result">

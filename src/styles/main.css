@@ -2570,13 +2570,22 @@ body {
   flex-direction: column;
 }
 
-.demo-code pre {
+.code-editor {
   flex: 1;
   background: var(--code-bg);
   border-radius: 8px;
   padding: 1.5rem;
   font-size: 1.8rem;
-  overflow: auto;
+  font-family: var(--font-display);
+  color: var(--text);
+  border: none;
+  resize: none;
+  outline: none;
+  line-height: 1.5;
+}
+
+.code-editor:focus {
+  box-shadow: 0 0 0 2px var(--primary);
 }
 
 .demo-controls {
@@ -2606,6 +2615,15 @@ body {
 
 .btn-primary:hover {
   background: #79b8ff;
+}
+
+.btn-secondary {
+  background: rgba(255, 255, 255, 0.1);
+  color: var(--text);
+}
+
+.btn-secondary:hover {
+  background: rgba(255, 255, 255, 0.2);
 }
 
 .slider-container,
