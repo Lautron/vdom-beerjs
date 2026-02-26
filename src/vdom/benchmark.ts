@@ -94,6 +94,17 @@ function clearStage(stage: HTMLElement): void {
   stage.innerHTML = '';
 }
 
+function cleanupBenchmarkStages(): void {
+  const domStage = queryElement<HTMLElement>('benchmark-dom-stage');
+  const vdomStage = queryElement<HTMLElement>('benchmark-vdom-stage');
+
+  if (domStage) clearStage(domStage);
+  if (vdomStage) clearStage(vdomStage);
+
+  updateLiveLabel('dom', 'Ejecución finalizada');
+  updateLiveLabel('vdom', 'Ejecución finalizada');
+}
+
 function updateLiveLabel(strategy: Strategy, text: string): void {
   const labelId = strategy === 'dom' ? 'benchmark-dom-live' : 'benchmark-vdom-live';
   const label = queryElement<HTMLElement>(labelId);
@@ -426,8 +437,7 @@ async function runBenchmark(): Promise<void> {
   totalRuns += 1;
   updateSummary();
 
-  updateLiveLabel('dom', 'Ejecución finalizada');
-  updateLiveLabel('vdom', 'Ejecución finalizada');
+  cleanupBenchmarkStages();
 
   isRunning = false;
   setRunningState(false);

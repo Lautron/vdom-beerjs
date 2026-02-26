@@ -165,13 +165,13 @@ body {
 }
 
 .about-text {
-  font-size: 2rem;
+  font-size: 2.5rem;
   line-height: 1.4;
 }
 
 .inline-logo {
   max-width: none;
-  width: 150px;
+  width: 80px;
   height: auto;
   border-radius: 8px;
 }
@@ -290,25 +290,24 @@ body {
 }
 
 .black-box {
-  width: 350px;
-  height: 350px;
+  width: 450px;
+  height: 450px;
   background: linear-gradient(135deg, #0a0a0a 0%, #2a2a2a 100%);
   border: 3px solid var(--text);
   border-radius: 16px;
   display: flex;
   align-items: center;
   justify-content: center;
-  margin-top: 8rem;
-  margin-bottom: 3rem;
   box-shadow: 0 10px 40px rgba(0, 0, 0, 0.5);
   animation: floatBox 3s ease-in-out infinite;
   position: relative;
   overflow: hidden;
+  flex-shrink: 0;
 }
 
 .black-box .box-icon {
   font-family: var(--font-display);
-  font-size: 8rem;
+  font-size: 9rem;
   color: var(--text);
 }
 
@@ -326,6 +325,51 @@ body {
   text-align: center;
   opacity: 0.8;
   margin-bottom: 6rem;
+}
+
+.objective-columns {
+  display: grid;
+  grid-template-columns: minmax(0, 1.4fr) minmax(480px, 1fr);
+  align-items: center;
+  gap: 3rem;
+  margin-top: 2rem;
+  padding: 0 2rem;
+}
+
+.objective-text-content {
+  max-width: 650px;
+  justify-self: start;
+}
+
+.black-box-wrapper {
+  width: 100%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.objective-intro {
+  font-size: 2rem;
+  color: var(--primary);
+  font-weight: 600;
+  margin-bottom: 2rem;
+}
+
+.objective-list {
+  font-size: 1.5rem;
+  color: var(--text);
+  padding-left: 1.5rem;
+  line-height: 1.6;
+  text-align: left;
+}
+
+.objective-list li {
+  margin-bottom: 0.8rem;
+  padding-left: 1rem;
+}
+
+.objective-list li::marker {
+  color: var(--secondary);
 }
 
 @keyframes floatBox {
@@ -381,7 +425,7 @@ body {
   gap: 1.5rem 3rem;
   opacity: 0;
   transform: scale(0.5);
-  padding: 2rem;
+  padding: 2.5rem;
 }
 
 .step.present .framework-logos {
