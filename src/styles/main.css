@@ -3168,7 +3168,7 @@ pre code.hljs {
   animation: fadeInUp 1s ease-out;
 }
 
-.step.present .counter-number {
+.step.present .counter-number:not(#slide-03b-hook .counter-number) {
   animation: pulse 2s infinite;
 }
 
