@@ -36,7 +36,10 @@ document.addEventListener('DOMContentLoaded', () => {
         const counterNumber = hookSlide.querySelector('.counter-number') as HTMLParagraphElement | null;
         if (!counterNumber) return;
 
-        const initialValue = 84;
+        const lastFrameworkDate = new Date('2025-12-02');
+        const today = new Date();
+        const initialValue = Math.floor((today.getTime() - lastFrameworkDate.getTime()) / (1000 * 60 * 60 * 24));
+        
         const startDelay = 3000;
         const duration = 5000;
 
@@ -44,6 +47,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
         let animationId: number | null = null;
         let startTime: number | null = null;
+        let timeoutId: ReturnType<typeof setTimeout> | null = null;
 
         const animate = (timestamp: number) => {
             if (!startTime) startTime = timestamp;
@@ -65,7 +69,7 @@ document.addEventListener('DOMContentLoaded', () => {
                 return;
             }
             counterNumber.textContent = initialValue.toString();
-            setTimeout(() => {
+            timeoutId = setTimeout(() => {
                 if (document.body.contains(counterNumber)) {
                     animationId = requestAnimationFrame(animate);
                 }
@@ -73,6 +77,10 @@ document.addEventListener('DOMContentLoaded', () => {
         };
 
         const stopCountdown = () => {
+            if (timeoutId !== null) {
+                clearTimeout(timeoutId);
+                timeoutId = null;
+            }
             if (animationId !== null) {
                 cancelAnimationFrame(animationId);
                 animationId = null;
