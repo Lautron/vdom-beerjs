@@ -123,6 +123,35 @@
       </div>
     </div>
 
+    <!-- SLIDE 3c: ¿Qué es el DOM? -->
+    <div id="slide-03c-dom-def" class="step" data-x="6000" data-y="300" data-z="0" data-rotate-x="10" data-scale="1.2">
+      <h1>¿Qué es el DOM?</h1>
+      <div class="slide-content dom-def-layout">
+        <div class="dom-def-text">
+          <p class="definition">Document Object Model</p>
+          <p class="explanation">La API del navegador para acceder y modificar el HTML. Cada etiqueta, atributo y texto se convierte en un nodo en un árbol jerárquico de objetos.</p>
+          <div class="dom-tree-visual">
+            <pre><code class="language-html">&lt;html&gt;
+  &lt;head&gt;
+    &lt;title&gt;My title&lt;/title&gt;
+  &lt;/head&gt;
+  &lt;body&gt;
+    &lt;h1&gt;A heading&lt;/h1&gt;
+    &lt;a href="#"&gt;Link text&lt;/a&gt;
+  &lt;/body&gt;
+&lt;/html&gt;</code></pre>
+          </div>
+        </div>
+        <div class="dom-def-visual">
+          <img src="/images/DOM-model.png" alt="DOM Tree Model" class="dom-model-img">
+        </div>
+      </div>
+      <div class="notes">
+        - Definición pura: qué es el DOM
+        - Transición: "Pero manipular este árbol tiene un costo oculto..."
+      </div>
+    </div>
+
     <!-- SLIDE 4: El Problema - Código + Reflow + Repaint -->
     <div id="slide-04-problem" class="step" data-x="6500" data-y="0" data-z="-500" data-rotate-x="20" data-scale="1">
       <h1>El DOM es lento</h1>
